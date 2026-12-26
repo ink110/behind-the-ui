@@ -1,12 +1,25 @@
 <a href="https://ink110.github.io/behind-the-ui/"><img src="docs/cover.png" width="100%" alt="界面背后 · AI 说做好了，你怎么验收？从一杯扣了两次钱的咖啡开始。"></a>
 
 <h3 align="center">
-  <a href="https://ink110.github.io/behind-the-ui/#demo/start">先试一单咖啡 ↗</a>　 · 　
-  <a href="https://ink110.github.io/behind-the-ui/">逛 20 个案例</a>　 · 　
+  <a href="https://ink110.github.io/behind-the-ui/#demo/start">先试一单咖啡 ↗</a>　·　
+  <a href="https://ink110.github.io/behind-the-ui/">逛 20 个案例</a>　·　
+  <a href="https://ink110.github.io/behind-the-ui/#projects">验收清单</a>　·　
   <a href="https://github.com/ink110/behind-the-ui/releases/latest">下载离线版</a>
 </h3>
 
-**界面背后**是给设计师、产品经理和用 AI 做产品的人准备的交互式学习图书馆。你来做决定，看系统怎么反应，再把判断写成能交给 AI 或开发同事的验收清单。打开就能玩，无需登录、写代码或配置 API Key。
+# 界面背后 · Behind the UI
+
+**AI 说功能做好了，你怎么判断它会不会扣两次钱、丢数据或漏状态？**
+
+面向设计师、产品经理与 AI 产品创作者的交互式技术判断课：**20 个可操作模拟案例 + 120 个高频术语 + 6 类项目验收清单**。帮你看懂界面背后的系统状态，把直觉变成能直接交给 AI 或研发的验收问题。
+
+`免登录` · `无需写代码 / API Key` · `支持离线 HTML / EPUB`
+
+### 三步上手
+
+1. **亲手试错**：打开[咖啡扣款案例](https://ink110.github.io/behind-the-ui/#demo/start)，对比「重新付款」与「先查原订单」，直观看懂幂等性。
+2. **快速查词**：翻开[记忆卡](https://ink110.github.io/behind-the-ui/#cards/L2-02)掌握术语用途与误判点，或检索 [120 个术语](https://ink110.github.io/behind-the-ui/#terms)。
+3. **导出验收单**：进[项目验收](https://ink110.github.io/behind-the-ui/#projects)选择业务规则，一键导出 Markdown 清单发给 AI 或开发核验。
 
 ## 01　手机扣了 24 元，店里却没出单。再付一次吗？
 
