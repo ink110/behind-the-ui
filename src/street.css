@@ -1,0 +1,210 @@
+.tracePaper{min-width:0}
+.tracePaper{background:var(--paper);border-radius:18px;padding:8px 10px 9px;max-width:100%;margin-top:9px}
+.traceStrip{display:flex;align-items:center;gap:5px}
+.traceStrip button{flex:1;color:var(--text);min-height:39px;font-size:14px;border-radius:12px;font-weight:550}
+.traceStrip button[aria-pressed=true]{color:var(--v);background:var(--tint)}
+#traceFact{font-size:14px;line-height:1.5;margin:10px 7px 3px;min-height:21px}
+.travelSlip{font:700 clamp(12px,2.5cqw,19px) var(--mono);color:#191e1c;background:white;padding:.8em .52em;position:absolute;top:39%;left:43%;z-index:9;box-shadow:0 5px 18px #0002;pointer-events:none}
+.plate{display:block;width:100%;pointer-events:none;overflow:visible}
+.machineStage .plate{position:absolute}
+
+[data-ed=C]{--bg:#f5f1ea;--paper:#fffaf1;--ink:#332331;--text:#4b3e46;--mut:#6e5c60;--line:#e1d7cb;--soft:#eee7db;--tint:#f9ddcc;--v:#ad3524;--canvas:#eee4d5;--wash:#f7b89b;--solid:#372939}
+[data-ed=C][data-theme=dark]{--bg:#221a22;--paper:#322532;--ink:#fff6e1;--text:#eee2d8;--mut:#c6b7b0;--line:#50434e;--tint:#562e2b;--v:#ffad8b;--canvas:#302333;--wash:#79392d;--soft:#352834;--solid:#fceee1}
+[data-ed=C] #mast{background:var(--bg);border-bottom-color:var(--line)}
+[data-ed=C] .brand svg{color:#e7512f}
+[data-ed=C] .brand{letter-spacing:-.05em;font-weight:800}
+[data-ed=C] #nav i{height:4px;background:#ea532e;border-radius:50px}
+[data-ed=C] #nav button[aria-current]{color:var(--v)}
+[data-ed=C] .postcardCover{display:block;min-height:0;width:min(96%,1128px);margin:auto}
+.rackHead,.rackHead>span,.postMark,.stamps,.indexCards,.postMark b{display:flex;align-items:center}
+.rackHead{margin:20px 0 21px;justify-content:space-between;font-size:15px;font-weight:630;letter-spacing:.02em}
+.rackHead>span{gap:9px}
+.rackHead svg{color:#de4d2b}
+.rack{position:relative;isolation:isolate;perspective:1400px}
+.backCard,.journeyCard{border-radius:27px;box-shadow:0 9px 15px -10px #4c302a24,0 2px 4px #39222612}
+.backCard{display:block;position:absolute;inset:3% 2%;border:8px solid #fff9ee;outline:1px solid #3013210b;z-index:-1;overflow:hidden}
+.backCard:before{content:'';position:absolute;inset:12px;border:2px dashed #fff7d8;border-radius:19px}
+.prevBack{background:var(--prev);transform:translateX(-4.5%) rotate(-3.6deg)}
+.nextBack{background:var(--next);transform:translateX(4.5%) rotate(3.4deg)}
+.rackFront{position:relative}
+.journeyCard{display:grid;grid-template-columns:53% 47%;align-items:stretch;background:#fffaf0;color:#312030;position:relative;padding:13px;box-shadow:0 19px 26px -15px #4b302d38,0 2px 7px #51272714,0 0 0 1px #3820200c;min-height:clamp(390px,34.7vw,498px);translate:var(--swipe,0px) 0;rotate:var(--tilt,0deg);touch-action:pan-y pinch-zoom;user-select:none;overflow:hidden;cursor:grab}
+.journeyCard.leaving{position:absolute;inset:0;z-index:2;pointer-events:none}
+.journeyCard.pulling{cursor:grabbing}
+.journeyCard .printScene,.machineStage .catScene{position:relative;border-radius:17px;height:100%;width:100%;overflow:hidden;margin:0;isolation:isolate;background:var(--cardBack);container-type:size;cursor:grab;display:flex;align-items:center;justify-content:center}
+.journeyCard .printScene:active{cursor:grabbing}
+.printScene .plate,.machineStage .catScene .plate{position:absolute;width:max(100cqw,130.435cqh);height:max(76.667cqw,100cqh);max-height:none;flex-shrink:0;inset:auto}
+.journeyCard .ticketText{display:flex;align-items:flex-start;justify-content:center;flex-direction:column;position:relative;padding:27px 3.4% 32px 11%;margin-left:18px;border-left:2px dashed #e3d8c7}
+.ticketText:before,.ticketText:after{content:'';position:absolute;left:-17px;top:-29px;width:32px;height:32px;border-radius:50%;background:var(--bg);box-shadow:inset 0 -2px 3px #412a2612}
+.ticketText:after{bottom:-29px;top:auto}
+.postMark{justify-content:space-between;align-self:stretch;gap:20px;margin:0 0 24px}
+.postMark span{font:660 14px var(--mono);color:var(--cardDeep);letter-spacing:.02em}
+.postMark i{height:24px;width:72px;opacity:.85;background:repeating-linear-gradient(90deg,#332838 0 2px,transparent 2px 4px,#332838 4px 5px,transparent 5px 7px,#332838 7px 11px,transparent 11px 15px,#332838 15px 16px, transparent 16px 17px)}
+.journeyCard .copyDesk h1{font-size:clamp(39px,3.85vw,59px);line-height:1.19;letter-spacing:-.055em;font-weight:810}
+.journeyCard .copyDesk p{color:#5c4947;font-size:clamp(15px,1.22vw,18px);line-height:1.73;max-width:21em;margin:20px 0 31px;text-wrap:pretty}
+.journeyCard .splashAction>span{color:#755e58}
+[data-ed=C] .journeyCard .cta{background:#382638;color:#fffaf2;box-shadow:0 4px 0 var(--cardBack);min-height:52px;gap:26px;padding:0 23px}
+[data-ed=C] .cta,[data-ed=C] .softAction{border-radius:60px}
+[data-ed=C] .stamps{border:0;justify-content:center;gap:clamp(21px,3vw,46px);padding-top:55px;margin-bottom:48px}
+.srCounter{position:absolute;top:auto;width:1px;height:1px;overflow:hidden;clip-path:inset(100%)}
+.indexCards{gap:clamp(13px,2vw,34px)}
+.stamps button.flipStep{border:1px solid color-mix(in srgb,var(--mut) 45%,transparent);background:var(--paper);width:45px;height:45px;border-radius:50%;margin:0}
+.stamps button.flipStep:hover{background:var(--ink);color:var(--bg)}
+.postIndex{flex-direction:column;gap:10px;font-size:13px;color:var(--mut)}
+.postIndex b{font-weight:530}
+.postIndex span{display:block;width:clamp(75px,6.7vw,101px);position:relative;aspect-ratio:1.35;background:#fff8ec;border:4px solid #fff8ec;border-radius:8px;overflow:hidden;box-shadow:0 4px 6px #30211f16,0 0 0 1px #301c200a}
+.postIndex .plate{height:100%;width:100%;overflow:visible}
+.postIndex[aria-pressed=true] span{outline:2px solid var(--v);outline-offset:3px;transform:rotate(-5deg) translateY(-3px)}
+.postIndex:nth-child(even)[aria-pressed=true] span{transform:rotate(6deg) translateY(-4px)}
+.postIndex[aria-pressed=true] b{font-weight:680;color:var(--v)}
+[data-ed=C] .remember{margin:40px auto -15px}
+[data-ed=C] .photoLab{border-radius:24px;border:10px solid #fffaf0;box-shadow:0 4px 12px #4526290e,0 18px 32px -26px #5223335e;overflow:hidden;aspect-ratio:1.47}
+[data-ed=C] .photoLab .machineStage{background:#99c9ef;overflow:hidden;container-type:size}
+[data-ed=C] .photoLab .machineStage>.plate{width:max(100cqw,130.435cqh);height:max(76.667cqw,100cqh);max-height:none;inset:auto;position:absolute}
+[data-ed=C] .photoLab .register{min-width:32%;left:5%;top:8%;padding:3%;font-size:clamp(11px,2.34cqw,16px);transform:rotate(-6deg);border-radius:7px;box-shadow:0 5px 10px #38192130;background:#fffbed}
+[data-ed=C] .register .edges{gap:12px}
+[data-ed=C] .register .readTotal strong{font-size:clamp(20px,5.1cqw,32px)}
+[data-ed=C] .barEvidence{background:#342638;color:#fff8e8;border-radius:100px;bottom:5%;right:4%}
+[data-ed=C] .photoLab .vouchers{left:5%;right:auto;bottom:7%;gap:5px}
+[data-ed=C] .photoLab .stub{font-size:clamp(10px,2cqw,14px)}
+[data-ed=C] .tracePaper{border-radius:14px}
+[data-ed=C] .traceStrip button[aria-pressed=true]{background:#342738;color:#fff7e5}
+[data-ed=C] .receiptStatus{color:#99391f}
+[data-ed=C] .check .receiptStatus{color:#14593d}
+[data-ed=C] .instant,[data-ed=C] .finishedTicket{background:var(--paper);border-radius:20px;box-shadow:0 12px 32px -19px #69322435;transform:rotate(.5deg)}
+[data-ed=C] .inspectItem{border-bottom-style:dashed}
+[data-ed=C] .projectArt{filter:none}
+[data-ed=C] .projectItem:nth-child(even) .projectArt{transform:rotate(-3deg)}
+[data-ed=C] .projectItem:nth-child(odd) .projectArt{transform:rotate(3deg)}
+[data-ed=C] .projectItem .plate{width:100%;overflow:hidden}
+[data-ed=C] .instant{transform:none}
+@media(prefers-reduced-motion:no-preference){
+ .journeyCard:not(.pulling){transition:translate .33s var(--ease),rotate .36s var(--ease)}
+ .postIndex span,.backCard{transition:transform .44s var(--ease),background .35s}
+ .postIndex:not([aria-pressed=true]):hover span{transform:rotate(5deg) translateY(-4px)}
+ .rack:has(.pulling) .prevBack{transform:translateX(-6%) rotate(-6deg)}
+ .rack:has(.pulling) .nextBack{transform:translateX(6%) rotate(6deg)}
+ :is(.printScene,.machineStage) .skyPlane{translate:calc(var(--mx,0)*-15px) calc(var(--my,0)*-8px)}
+ :is(.printScene,.machineStage) .coastPlane{translate:calc(var(--mx,0)*-8px) calc(var(--my,0)*-4px)}
+ :is(.printScene,.machineStage) .barista{translate:calc(var(--mx,0)*14px) calc(var(--my,0)*7px);animation:serve .6s cubic-bezier(.2,.86,.23,1.2) backwards}
+ :is(.printScene,.machineStage) .ledge{translate:calc(var(--mx,0)*22px) calc(var(--my,0)*10px)}
+ :is(.printScene,.machineStage) :is(.skyPlane,.coastPlane,.barista,.ledge){transition:translate .54s var(--ease)}
+ :is(.printScene,.machineStage) .catEyes{transform-origin:center;transform-box:fill-box;animation:catWink 3.4s 1}
+ .printScene:hover .catEyes{animation-iteration-count:infinite}
+ :is(.printScene,.machineStage) .coastCloud{animation:drifting 4.8s ease-in-out alternate 1}
+ :is(.printScene,.machineStage) .frontDrink{animation:serve .55s .2s var(--ease) backwards}
+ .printScene :is(.spinning,.spinA,.spinB){transform-box:fill-box;transform-origin:center;animation:platter 4s var(--ease) 1}
+ .printScene:hover .magnify{translate:18px -12px}.magnify{transition:translate .47s var(--ease)}
+ @keyframes platter{to{rotate:360deg}}
+ @keyframes serve{from{transform:translateY(48px);opacity:0}}
+ @keyframes catWink{0%,38%,43%,100%{scale:1 1}40%{scale:1 .04}}
+ @keyframes drifting{50%{transform:translateX(24px)}}
+}
+@media(max-width:1050px){
+ .journeyCard .ticketText{padding:20px 4% 23px 7%;margin-left:12px}
+ .journeyCard .copyDesk h1{font-size:4vw}
+ .journeyCard .splashAction{gap:11px}
+ .journeyCard .copyDesk p{font-size:15px}
+ .journeyCard{min-height:330px;grid-template-columns:51% 49%}
+ .postMark{margin-bottom:17px}
+ [data-ed=C] .journeyCard .cta{min-height:47px;padding:0 17px;gap:12px}
+}
+@media(max-width:850px){
+ .journeyCard{padding:9px;border-radius:21px}
+ .journeyCard .copyDesk h1{font-size:4.3vw}
+ .journeyCard .ticketText{padding:17px 4% 21px 6%}
+ .journeyCard .copyDesk p{font-size:14px;margin:16px 0 21px}
+ .postMark span{font-size:12px}
+ .postMark i{width:52px;height:20px}
+ .journeyCard .splashAction>span{display:none}
+ .indexCards{gap:16px}
+ .rackHead{margin:12px 0 19px}
+ .rackHead>span,.rackHead .txtLink{font-size:13px}
+}
+@media(max-width:680px){
+ [data-ed=C] .postcardCover{width:96%}
+ .rackHead{font-size:12px;margin:9px 0 13px}
+ .rackHead>span{font-size:12px;gap:5px}
+ .rackHead .txtLink{font-size:12px}
+ .journeyCard{display:flex;flex-direction:column;gap:11px;min-height:0;padding:9px;border-radius:20px}
+ .journeyCard .printScene{aspect-ratio:1.46;height:auto;border-radius:12px;order:0;touch-action:pan-y pinch-zoom}
+ .journeyCard .ticketText{border-left:0;border-top:2px dashed #e3d8c7;margin:0 5px;padding:13px 4% 10px;display:flex;min-height:0}
+ .ticketText:before,.ticketText:after{width:21px;height:21px;left:-24px;top:-11px;background:var(--bg)}
+ .ticketText:after{left:auto;right:-24px;bottom:auto}
+ .postMark{margin-bottom:10px}
+ .postMark i{height:16px}
+ .journeyCard .copyDesk h1{font-size:clamp(24px,6.6vw,35px);line-height:1.32;text-wrap:balance}
+ .journeyCard .copyDesk h1 br{display:none}
+ .journeyCard .copyDesk p{max-width:100%;font-size:14px;line-height:1.6;margin:10px 0 15px}
+ .journeyCard .splashAction{margin:0;width:100%}
+ [data-ed=C] .journeyCard .cta{width:100%}
+ [data-ed=C] .stamps{gap:10px;padding-top:30px;margin-bottom:30px}
+ .stamps button.flipStep{width:35px;height:42px;border:none;background:transparent;min-width:30px;flex-shrink:0}
+ .indexCards{gap:2.15vw;flex:1;justify-content:center}
+ .postIndex{flex:1;gap:7px;min-height:48px;max-width:70px}
+ .postIndex b{display:none}
+ .postIndex span{width:100%;aspect-ratio:1;border-width:2.5px}
+ .postIndex .plate{width:135%;height:100%;transform:translateX(-12%)}
+ .postIndex[aria-pressed=true] span{outline-offset:2px}
+ .backCard{border-width:5px;border-radius:21px}
+ .prevBack{transform:translateX(-4.7%) rotate(-2.6deg)}
+ .nextBack{transform:translateX(4.7%) rotate(2.6deg)}
+ [data-ed=C] .remember{margin:20px auto 0}
+ [data-ed=C] .photoLab{border-width:6px;aspect-ratio:1.6}
+ [data-ed=C] .barEvidence{font-size:11px;padding:6px 9px}
+ [data-ed=C] .photoLab .stub{font-size:9px}
+}
+[data-page=home] #main:has(.postcardCover){overflow-x:clip}
+
+
+[data-ed=C] .photoLab .barEvidence{bottom:auto;top:6%;right:4%;padding:7px 13px}
+[data-ed=C] .photoLab .vouchers{left:4%;bottom:6%;gap:10px}
+[data-ed=C] .photoLab .machineStage>.plate{top:auto;bottom:-2%}
+[data-ed=C] .projectItem .projectArt{background:none}
+[data-ed=C] .projectItem .projectArt .plate{overflow:visible}
+@media(max-width:680px){
+ [data-ed=C] .photoLab .register{min-width:0;max-width:42%;padding:2.8%;top:6%;transform:rotate(-3deg)}
+ [data-ed=C] .photoLab .register .edges b{display:none}
+ [data-ed=C] .photoLab .barEvidence{font-size:11px;gap:4px;padding:5px 8px;top:5%}
+ [data-ed=C] .photoLab .barEvidence svg{width:14px}
+ [data-ed=C] .photoLab .stub,[data-ed=B] .photoLab .stub{font-size:10px;line-height:1.27;padding:6px}
+ [data-ed=C] .photoLab .stub small,[data-ed=C] .photoLab .stub i{display:none}
+ [data-ed=C] .photoLab .stub b{font-size:16px;margin:4px 0 0}
+ [data-ed=C] .photoLab .vouchers{left:4%;bottom:9%;gap:5px}
+ [data-ed=B] .photoLab .register{min-width:0;padding:3%}
+ [data-ed=B] .photoLab .register .edges b{display:none}
+ [data-ed=B] .machineStage .shopModel{right:3%}
+ [data-ed=B] .photoLab .vouchers{bottom:8%;left:4%;right:auto}
+ [data-ed=B] .photoLab .stub b{font-size:16px}
+ [data-ed=B] .photoLab .stub i{height:7px;margin:4px auto}
+ [data-ed=C] .photoLab .readTotal,[data-ed=B] .photoLab .readTotal{gap:4px}
+ [data-ed=C] .photoLab .receiptStatus,[data-ed=B] .photoLab .receiptStatus{margin-top:3px}
+ [data-ed=C] .photoLab .machineStage>.plate{bottom:-3%}
+ [data-ed=B] .photoLab .readTotal strong,[data-ed=C] .photoLab .readTotal strong{font-size:19px}
+}
+@media(max-width:370px){
+ .journeyCard .copyDesk h1{font-size:6.47vw}
+ .rackHead>span,.rackHead .txtLink{font-size:11px}
+ .rackHead>span{gap:3px}
+}
+@media(prefers-reduced-motion:no-preference){
+ [data-ed=D] .counterArt .eyes{transform-box:fill-box;transform-origin:center;animation:catWink 3.2s 1}
+ [data-ed=C] .barista .catPaw{transform-box:fill-box;transform-origin:bottom;animation:wavePaw .78s .51s 2}
+ @keyframes wavePaw{50%{transform:rotate(-9deg) translate(-3px,-7px)}}
+}
+
+
+@media(max-width:680px){
+ [data-ed=B] .photoLab .stub small{display:none}
+ [data-ed=B] .photoLab .vouchers{bottom:6%}
+ [data-ed=B] .photoLab .register{top:6%}
+ [data-ed=C] .compactLab .photoLab{aspect-ratio:1.62}
+ [data-ed=C] .photoLab .machineStage>.plate{bottom:-6%}
+ [data-ed=C] .photoLab .barEvidence{top:4%;right:3%;font-size:10.5px;padding:4px 8px}
+}
+@media(max-width:345px){
+ [data-ed=B] .photoLab .stub i{display:none}
+ [data-ed=C] .photoLab .register{padding:2%}
+}
+@media(prefers-reduced-motion:reduce){
+ .shopLayer,.journeyCard,.coastPlane,.skyPlane,.barista,.ledge,.postIndex span{animation:none!important;transition:none!important}
+}

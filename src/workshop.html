@@ -1,0 +1,3095 @@
+<!doctype html>
+<!--
+MIT License
+
+Copyright (c) 2026 ink110
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+-->
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#f5f3e9" />
+    <meta
+      name="description"
+      content="陪 AI 助手小墨值一天班。用五个互动任务练习派活、查证和验收，带走一份能直接用的 AI 工作指令。"
+    />
+    <title>AI 值班室 · 和小墨过五关</title>
+    <style>
+/* Paper, enamel and ink */
+:root {
+  --ink: #203049;
+  --muted: #536075;
+  --teal: #007264;
+  --pale: #dff6e9;
+  --orange: #ff9059;
+  --cream: #fffdf4;
+  --gold: #ffce66;
+  --line: #c7c9bf;
+  font:
+    16px/1.55 -apple-system,
+    BlinkMacSystemFont,
+    'PingFang SC',
+    'Microsoft YaHei',
+    system-ui,
+    sans-serif;
+  color: var(--ink);
+  background-color: #f5f3e9;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: radial-gradient(#41505d1b 0.85px, transparent 1px) 0 0/14px 14px;
+}
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+}
+button {
+  padding: 0;
+  display: inline-flex;
+  gap: 7px;
+  align-items: center;
+  justify-content: center;
+  line-height: 1.4;
+  text-align: center;
+  border: 0;
+  background: transparent;
+  font-weight: 650;
+  cursor: pointer;
+  transition:
+    background 0.15s,
+    box-shadow 0.15s,
+    transform 0.15s;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+button:disabled {
+  cursor: default;
+}
+:focus-visible {
+  outline: 3px solid #1365bc;
+  outline-offset: 3px;
+}
+h2:focus {
+  outline: none;
+}
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+h2,
+h3 {
+  line-height: 1.32;
+}
+svg {
+  flex-shrink: 0;
+  display: inline-block;
+  vertical-align: middle;
+}
+canvas,
+.pixel {
+  image-rendering: pixelated;
+  display: block;
+}
+.wrap {
+  width: min(1080px, 92%);
+  margin: auto;
+}
+header {
+  background: #fffdf6;
+  border-bottom: 2px solid var(--ink);
+}
+.bar,
+.brand,
+nav,
+.eyebrow,
+.actions,
+.subacts,
+.route,
+footer,
+.sender,
+.modal-head,
+.budget > div,
+.cardline {
+  display: flex;
+  align-items: center;
+}
+.bar,
+footer,
+.modal-head,
+.eyebrow,
+.budget > div {
+  justify-content: space-between;
+}
+.bar {
+  height: 76px;
+}
+.brand {
+  gap: 11px;
+}
+#logo {
+  width: 46px;
+}
+h1 {
+  font-size: 26px;
+  letter-spacing: -1px;
+  line-height: 1;
+  font-weight: 900;
+}
+nav {
+  gap: 14px;
+}
+.quiet,
+.small-plain {
+  min-height: 42px;
+  padding: 0 10px;
+  border-radius: 9px;
+  font-size: 14px;
+}
+.quiet b,
+.eyebrow > span,
+.step,
+#clock,
+.budget strong,
+.stats b,
+.chapter b,
+.opt b,
+.field small {
+  font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', monospace;
+  font-variant-numeric: tabular-nums;
+}
+.quiet b {
+  background: #f5eecf;
+  border-radius: 5px;
+  font-size: 13px;
+  letter-spacing: 0.4px;
+  padding: 3px 6px;
+}
+.help {
+  padding: 0;
+  width: 42px;
+}
+#route {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  max-width: 920px;
+  margin: 27px auto;
+}
+#route i {
+  flex: 1;
+  border-bottom: 2px dashed #adb6b6;
+  margin: 0 16px;
+}
+.stop {
+  gap: 8px;
+  font-size: 15px;
+  min-height: 40px;
+  color: #586473;
+  white-space: nowrap;
+}
+.stop:disabled {
+  color: #697381;
+}
+.step {
+  display: grid;
+  place-content: center;
+  border: 1.5px solid #98a1a4;
+  background: #f5f5eb;
+  font-weight: bold;
+  font-size: 14px;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+}
+.current {
+  font-weight: 800;
+  color: var(--ink);
+}
+.clear {
+  color: var(--teal);
+}
+.clear .step,
+.current .step {
+  color: var(--ink);
+  background: #70d8b8;
+  border: 2px solid var(--ink);
+  box-shadow: 0 2px var(--ink);
+}
+.current:not(.clear) .step {
+  background: var(--gold);
+}
+#desk {
+  position: relative;
+  display: grid;
+  grid-template-columns: 46% 1fr;
+  border: 2px solid var(--ink);
+  border-radius: 23px;
+  background: var(--cream);
+  overflow: hidden;
+  box-shadow:
+    0 5px 0 var(--ink),
+    0 16px 30px #2f405012;
+}
+#art {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  background: #c58254;
+  min-width: 0;
+  border-right: 2px solid var(--ink);
+}
+.window {
+  position: relative;
+  flex: 1;
+  min-height: 370px;
+  overflow: hidden;
+  border-bottom: 2px solid var(--ink);
+}
+#scene {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  inset: 0;
+  object-fit: cover;
+  object-position: 50% 60%;
+}
+#clock,
+#motion {
+  position: absolute;
+  top: 17px;
+  height: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  border: 2px solid var(--ink);
+  background: var(--cream);
+  box-shadow: 0 2px var(--ink);
+  font-size: 15px;
+  line-height: 1;
+  font-weight: 800;
+}
+#clock {
+  left: 18px;
+  gap: 6px;
+  padding: 0 9px;
+}
+#motion {
+  right: 18px;
+  width: 35px;
+}
+#motion svg {
+  stroke-width: 3.3;
+}
+#radio {
+  position: relative;
+  min-height: 139px;
+  background: #ffedba;
+  padding: 22px 28px 23px;
+  scroll-margin-top: 6px;
+}
+#radio:after {
+  content: '';
+  position: absolute;
+  top: -11px;
+  left: 45%;
+  width: 18px;
+  height: 18px;
+  background: #ffedba;
+  transform: rotate(45deg);
+  border-top: 2px solid var(--ink);
+  border-left: 2px solid var(--ink);
+}
+.sender {
+  font-weight: 850;
+  gap: 10px;
+  font-size: 16px;
+}
+.sender span {
+  font-size: 12px;
+  font-weight: 700;
+  color: #fffef6;
+  letter-spacing: 0.4px;
+  background: var(--ink);
+  padding: 1px 6px;
+  border-radius: 4px;
+}
+#line {
+  font-size: 17px;
+  line-height: 1.65;
+  margin-top: 6px;
+  font-weight: 550;
+}
+#panel {
+  padding: 29px clamp(26px, 3.2vw, 47px) 36px;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 557px;
+  gap: 18px;
+}
+.eyebrow {
+  min-height: 28px;
+  margin-bottom: -10px;
+}
+.eyebrow > span {
+  font-size: 14px;
+  letter-spacing: 1px;
+  font-weight: 750;
+  color: var(--teal);
+}
+.small-plain {
+  color: var(--teal);
+  padding: 4px 6px;
+  white-space: nowrap;
+}
+.eyebrow .small-plain {
+  margin-right: -5px;
+  min-height: 34px;
+  font-size: 14px;
+}
+#panel h2 {
+  font-weight: 850;
+  font-size: clamp(27px, 2.35vw, 34px);
+  letter-spacing: -0.7px;
+}
+.brief {
+  margin-top: -9px;
+  line-height: 1.74;
+  color: #414e60;
+  font-size: 16px;
+}
+.tiles,
+.seals,
+.chapters,
+.clips,
+.stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 13px;
+}
+.tiles {
+  margin-top: 4px;
+}
+.tile,
+.primary,
+.secondary,
+.opt,
+.chapter,
+.seal,
+.clip {
+  border-radius: 12px;
+  border: 1.7px solid var(--ink);
+  box-shadow: 0 3px var(--ink);
+  background: #fffefa;
+}
+.tile {
+  position: relative;
+  gap: 12px;
+  min-height: 81px;
+  justify-content: flex-start;
+  padding: 13px 28px 13px 15px;
+  text-align: left;
+  font-size: 15px;
+}
+.tile span {
+  display: block;
+}
+.tile small {
+  display: block;
+  color: var(--muted);
+  margin-top: 4px;
+  font-size: 13px;
+  font-weight: 500;
+}
+.tile .pixel {
+  width: 30px;
+  height: 30px;
+}
+.tile i {
+  display: grid;
+  place-items: center;
+  position: absolute;
+  right: 10px;
+  top: 10px;
+  width: 17px;
+  height: 17px;
+  border: 1.5px solid #a0a8a2;
+  border-radius: 5px;
+}
+.tile i svg {
+  opacity: 0;
+  stroke-width: 3;
+}
+.tile[aria-pressed='true'],
+.chapter[aria-pressed='true'],
+.clip[aria-pressed='true'] {
+  background: var(--pale);
+  border-color: var(--teal);
+  box-shadow: 0 3px var(--teal);
+}
+.tile[aria-pressed='true'] i {
+  background: var(--teal);
+  border-color: var(--teal);
+  color: white;
+}
+.tile[aria-pressed='true'] i svg {
+  opacity: 1;
+}
+.budget {
+  margin: 4px 0 5px;
+  font-size: 14px;
+  font-weight: 650;
+}
+.budget svg {
+  margin-right: 3px;
+}
+.budget strong {
+  font-size: 20px;
+  line-height: 1.3;
+}
+.budget small {
+  font: 550 13px/1 system-ui;
+  color: var(--muted);
+}
+.units {
+  gap: 4px;
+  margin-top: 9px;
+}
+.units b {
+  flex: 1;
+  height: 10px;
+  border-radius: 2px;
+  background: #e3e6dd;
+}
+.units .fill {
+  background: #1ca685;
+}
+.over .fill {
+  background: #f06a4c;
+}
+.over strong {
+  color: #b33522;
+}
+.actions {
+  margin-top: auto;
+  gap: 12px;
+  padding-top: 5px;
+}
+.actions button {
+  padding: 10px 18px;
+  min-height: 52px;
+  flex: 1;
+}
+.primary {
+  background: var(--orange);
+  border-width: 2px;
+  box-shadow: 0 4px var(--ink);
+  font-size: 17px;
+  font-weight: 800;
+  gap: 12px;
+}
+.primary svg {
+  stroke-width: 2.5;
+}
+.secondary {
+  background: #fffef9;
+  border-width: 2px;
+  font-size: 15px;
+  min-height: 46px;
+  padding: 9px 16px;
+}
+.actions .secondary {
+  flex: 0 1 auto;
+}
+.subacts {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+footer {
+  font-size: 12px;
+  color: #5b6670;
+  padding: 23px 2px 34px;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+#record {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+.chapters,
+.clips,
+.stats {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.chapter,
+.clip,
+.seal {
+  min-height: 52px;
+  font-size: 15px;
+  padding: 6px;
+}
+.chapter b,
+.field small {
+  font-size: 14px;
+  color: var(--teal);
+}
+.clip {
+  font-size: 14px;
+  gap: 5px;
+}
+.paper,
+.lesson,
+.sheet,
+.note {
+  padding: 17px 20px;
+  background: #f2f2e6;
+  border: 1px solid #d9dacc;
+  border-radius: 12px;
+  line-height: 1.7;
+}
+.paper {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  justify-content: center;
+  min-height: 92px;
+  margin-top: 5px;
+  background: #fff0c9;
+  border-color: #e7ce94;
+}
+.paper b {
+  font-size: 18px;
+}
+.paper small {
+  font-size: 14px;
+  color: #50586a;
+}
+.receipt {
+  font-variant-numeric: tabular-nums;
+}
+.lesson,
+.sheet {
+  background: #e2f4e9;
+  border-color: #b9ddcd;
+}
+.lesson p,
+.sheet p {
+  margin-top: 6px;
+}
+.sheet p {
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+  user-select: all;
+}
+.options {
+  display: grid;
+  gap: 12px;
+}
+.opt {
+  justify-content: flex-start;
+  gap: 12px;
+  min-height: 55px;
+  text-align: left;
+  padding: 10px 15px;
+  font-size: 15px;
+  line-height: 1.5;
+}
+.opt b {
+  background: #efeede;
+  border-radius: 6px;
+  width: 26px;
+  height: 26px;
+  flex: none;
+  display: grid;
+  place-items: center;
+}
+h3 {
+  font-size: 17px;
+  font-weight: 750;
+}
+.micro {
+  color: #586273;
+  font-size: 14px;
+}
+.clips + .micro {
+  margin-bottom: -6px;
+}
+.stats {
+  gap: 4px;
+  text-align: center;
+  padding: 12px 0;
+}
+.stats span {
+  font-size: 14px;
+  color: var(--muted);
+  border-right: 1px solid var(--line);
+}
+.stats span:last-child {
+  border: 0;
+}
+.stats b {
+  display: block;
+  font-size: 24px;
+  color: var(--teal);
+}
+dialog {
+  color: inherit;
+  max-width: min(94vw, 510px);
+  max-height: 86vh;
+  max-height: 86dvh;
+  padding: 0;
+  background: var(--cream);
+  border: 2px solid var(--ink);
+  border-radius: 18px;
+  box-shadow: 0 5px var(--ink);
+  width: 100%;
+  overscroll-behavior: contain;
+}
+dialog::backdrop {
+  background: #15243d88;
+}
+body:has(dialog[open]) {
+  overflow: hidden;
+}
+.modal-head {
+  position: sticky;
+  top: 0;
+  padding: 14px 23px 12px;
+  background: var(--cream);
+  border-bottom: 1px solid #dfdfd1;
+  gap: 8px;
+  z-index: 2;
+}
+.modal-head h2 {
+  font-size: 21px;
+}
+.modal-content {
+  padding: 18px 24px 26px;
+  display: grid;
+  gap: 15px;
+  line-height: 1.7;
+  grid-template-columns: minmax(0, 1fr);
+}
+.modal-content ol {
+  margin: 0;
+  padding-left: 1.5em;
+}
+.modal-content li + li {
+  margin-top: 8px;
+}
+.modal-content > p,
+.modal-content li {
+  color: #434f60;
+}
+.modal-content > label,
+summary {
+  font-weight: 650;
+}
+.round {
+  width: 38px;
+  height: 38px;
+  flex: none;
+  border-radius: 50%;
+}
+.field {
+  display: flex;
+  flex: 1;
+  padding: 12px 4px;
+  gap: 10px;
+  text-align: left;
+  justify-content: space-between;
+}
+.field span {
+  flex: 1;
+}
+.field:disabled,
+.secondary:disabled,
+.primary:disabled {
+  color: #757870;
+  background: #efefe6;
+  box-shadow: none;
+  border-color: #dadacf;
+}
+.field:disabled {
+  padding-inline: 8px;
+  border-radius: 8px;
+}
+.cardline {
+  gap: 10px;
+}
+summary {
+  cursor: pointer;
+}
+label select,
+label input:not([type='checkbox']) {
+  display: block;
+  width: 100%;
+  min-height: 44px;
+  border: 1px solid #a6adae;
+  border-radius: 9px;
+  padding: 9px 10px;
+  background: white;
+  font-size: 16px;
+  margin-top: 5px;
+  font-weight: 400;
+}
+.ticks label {
+  display: flex;
+  gap: 9px;
+  align-items: center;
+  min-height: 41px;
+}
+input[type='checkbox'] {
+  width: 19px;
+  height: 19px;
+  accent-color: var(--teal);
+  flex: none;
+}
+#toast {
+  position: fixed;
+  inset: auto 0 8% 0;
+  margin: auto;
+  width: max-content;
+  max-width: 90vw;
+  transform: translateY(8px);
+  border-radius: 10px;
+  padding: 9px 15px;
+  background: var(--ink);
+  color: white;
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    opacity 0.18s,
+    transform 0.18s;
+  z-index: 5;
+  font-size: 15px;
+}
+#toast.show {
+  opacity: 1;
+  transform: none;
+}
+@media (hover: hover) {
+  .primary:hover {
+    background: #ffa973;
+  }
+  .quiet:hover,
+  .small-plain:hover,
+  .field:not(:disabled):hover,
+  .round:hover {
+    background: #e1eddf;
+  }
+  .tile:hover,
+  .chapter:hover,
+  .clip:hover,
+  .opt:hover,
+  .seal:hover,
+  .secondary:hover {
+    background: #fff4ce;
+  }
+  .tile[aria-pressed='true']:hover,
+  .chapter[aria-pressed='true']:hover,
+  .clip[aria-pressed='true']:hover {
+    background: #c9f1e1;
+  }
+  .tile:hover,
+  .chapter:hover,
+  .clip:hover,
+  .opt:hover,
+  .seal:hover,
+  .primary:hover,
+  .secondary:hover {
+    transform: translateY(-2px);
+  }
+}
+#desk button:not(:disabled):active,
+dialog .primary:active {
+  transform: translateY(2px);
+  box-shadow: none;
+}
+@media (max-width: 1000px) {
+  .wrap {
+    width: 94%;
+  }
+  #panel {
+    padding: 24px;
+    gap: 16px;
+    min-height: 520px;
+  }
+  .tile {
+    padding-left: 10px;
+    gap: 9px;
+    font-size: 14px;
+  }
+  .tile .pixel {
+    width: 24px;
+    height: 24px;
+  }
+  .tile i {
+    right: 7px;
+    top: 7px;
+  }
+  .clip {
+    font-size: 13px;
+  }
+  #radio {
+    padding: 18px 21px;
+  }
+  #line {
+    font-size: 16px;
+  }
+}
+@media (max-width: 799px) {
+  .wrap {
+    width: min(94%, 570px);
+  }
+  .bar {
+    height: 59px;
+  }
+  .brand {
+    gap: 7px;
+  }
+  h1 {
+    font-size: 20px;
+    letter-spacing: -0.8px;
+  }
+  #logo {
+    width: 35px;
+  }
+  nav {
+    gap: 3px;
+  }
+  .quiet {
+    font-size: 13px;
+    gap: 4px;
+    padding-inline: 6px;
+  }
+  .help {
+    width: 32px;
+  }
+  .quiet b {
+    display: none;
+  }
+  #route {
+    margin: 11px auto 13px;
+  }
+  .stop {
+    flex-direction: column;
+    gap: 4px;
+    font-size: 12px;
+  }
+  .step {
+    width: 25px;
+    height: 25px;
+    font-size: 12px;
+  }
+  #route i {
+    margin: 0 1% 21px;
+  }
+  #desk {
+    display: block;
+    border-radius: 17px;
+    box-shadow: 0 3px var(--ink);
+  }
+  #art {
+    border-right: 0;
+    border-bottom: 2px solid var(--ink);
+  }
+  .window {
+    flex: none;
+    height: clamp(158px, 50vw, 234px);
+    min-height: 0;
+  }
+  #scene {
+    object-position: 50% 73%;
+  }
+  #radio {
+    padding: 13px 15px 12px;
+    min-height: 0;
+  }
+  #radio:after {
+    left: 46%;
+    width: 14px;
+    height: 14px;
+    top: -9px;
+  }
+  .sender {
+    display: inline-flex;
+    background: var(--ink);
+    color: var(--cream);
+    padding: 1px 7px;
+    font-size: 12px;
+    line-height: 1.6;
+    border-radius: 4px;
+    margin-right: 7px;
+    vertical-align: 1px;
+  }
+  .sender span {
+    display: none;
+  }
+  #line {
+    display: inline;
+    font-size: 14px;
+    line-height: 1.6;
+    font-weight: 500;
+  }
+  #motion,
+  #clock {
+    top: 10px;
+    font-size: 12px;
+    border-width: 1.5px;
+    height: 28px;
+    border-radius: 6px;
+    box-shadow: 0 1px var(--ink);
+  }
+  #motion {
+    right: 11px;
+    width: 30px;
+  }
+  #motion:after,
+  .help:after {
+    content: '';
+    position: absolute;
+    width: 42px;
+    height: 44px;
+  }
+  #clock {
+    left: 11px;
+    padding-inline: 6px;
+    gap: 4px;
+  }
+  #panel {
+    min-height: auto;
+    padding: 12px 17px 21px;
+    gap: 13px;
+  }
+  .eyebrow {
+    min-height: 28px;
+    margin-bottom: -9px;
+  }
+  .eyebrow > span,
+  .eyebrow .small-plain {
+    font-size: 13px;
+  }
+  #panel h2 {
+    font-size: 24px;
+    letter-spacing: -0.5px;
+  }
+  .brief {
+    font-size: 15px;
+    line-height: 1.6;
+    margin-top: -7px;
+  }
+  .tiles,
+  .seals,
+  .chapters,
+  .clips {
+    gap: 10px;
+  }
+  .tile {
+    font-size: 14px;
+    min-height: 67px;
+    gap: 8px;
+    padding: 9px 18px 9px 10px;
+    border-radius: 10px;
+  }
+  .tile .pixel {
+    width: 23px;
+    height: 23px;
+  }
+  .tile i {
+    width: 13px;
+    height: 13px;
+    top: auto;
+    bottom: 9px;
+    right: 8px;
+    border-radius: 4px;
+  }
+  .tile i svg {
+    width: 11px;
+    height: 11px;
+  }
+  .tile small {
+    font-size: 12px;
+    margin-top: 3px;
+  }
+  .budget {
+    margin: 3px 0 0;
+    font-size: 13px;
+  }
+  .budget strong {
+    font-size: 17px;
+  }
+  .budget small {
+    font-size: 12px;
+  }
+  .units {
+    margin-top: 5px;
+  }
+  .units b {
+    height: 8px;
+  }
+  .actions {
+    gap: 9px;
+  }
+  .actions button {
+    min-height: 46px;
+    font-size: 15px;
+    padding: 10px 12px;
+    gap: 5px;
+    border-radius: 10px;
+  }
+  .paper,
+  .lesson,
+  .sheet,
+  .note {
+    padding: 12px 15px;
+    font-size: 15px;
+  }
+  .paper {
+    min-height: 75px;
+  }
+  .chapter,
+  .clip,
+  .seal {
+    min-height: 45px;
+    font-size: 14px;
+  }
+  .clip {
+    font-size: 13px;
+    gap: 4px;
+    padding: 4px 1px;
+  }
+  .opt {
+    font-size: 15px;
+    min-height: 49px;
+    padding: 9px 11px;
+    gap: 9px;
+  }
+  .modal-head {
+    padding: 10px 14px;
+  }
+  .modal-head h2 {
+    font-size: 19px;
+  }
+  .modal-content {
+    padding: 15px 16px 23px;
+    gap: 13px;
+    font-size: 15px;
+  }
+  footer {
+    font-size: 11px;
+    padding: 16px 0 24px;
+  }
+}
+@media (max-width: 390px) {
+  .quiet {
+    padding-inline: 5px;
+    font-size: 12px;
+  }
+  .quiet svg {
+    width: 16px;
+  }
+  .help svg {
+    width: 20px;
+  }
+  nav {
+    gap: 1px;
+  }
+  #panel {
+    padding: 10px 13px 18px;
+    gap: 12px;
+  }
+  .tile {
+    padding: 9px 8px;
+    font-size: 13px;
+    gap: 6px;
+    min-height: 61px;
+  }
+  .tile .pixel {
+    width: 20px;
+    height: 20px;
+  }
+  .tiles,
+  .clips {
+    gap: 9px;
+  }
+  .clip svg {
+    width: 14px;
+  }
+  .brief {
+    font-size: 14px;
+  }
+  .brand {
+    gap: 5px;
+  }
+  h1 {
+    font-size: 18px;
+  }
+  #logo {
+    width: 30px;
+  }
+  #radio {
+    padding: 10px 12px;
+  }
+  #panel h2 {
+    font-size: 22px;
+  }
+}
+@media (max-width: 355px) {
+  .tile {
+    font-size: 12px;
+    padding-inline: 6px;
+    gap: 5px;
+  }
+  .quiet:not(.help) svg {
+    display: none;
+  }
+  .chapter,
+  .clip {
+    font-size: 12px;
+  }
+  .clip svg {
+    width: 12px;
+  }
+  .actions button {
+    font-size: 14px;
+    padding-inline: 8px;
+  }
+  .modal-content {
+    padding-inline: 12px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  #panel.flip > h2,
+  #panel.flip > .brief,
+  #panel.flip > .lesson {
+    animation: appear 0.2s ease-out;
+  }
+  @keyframes appear {
+    from {
+      transform: translateY(4px);
+      opacity: 0.3;
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+}
+/* Keep the export controls reachable while the task sheet is being edited. */
+.modal-content:has(#scope) .actions {
+  position: sticky;
+  bottom: 0;
+  margin: 0 -10px -8px;
+  padding: 10px 10px 15px;
+  background: var(--cream);
+  border-top: 1px solid #dfdfd1;
+}
+.modal-content:has(#scope) input {
+  scroll-margin: 100px 0;
+}
+@media (max-height: 530px) {
+  .modal-content:has(#scope) .actions {
+    position: static;
+  }
+}
+@media (max-width: 799px) {
+  .modal-content:has(#scope) .actions {
+    margin-bottom: -10px;
+  }
+}
+
+</style>
+  </head>
+  <body>
+    <header>
+      <div class="bar wrap">
+        <div class="brand">
+          <canvas id="logo" width="26" height="23" aria-hidden="true"></canvas>
+          <h1>AI 值班室</h1>
+        </div>
+        <nav id="nav" aria-label="随身工具"></nav>
+      </div>
+    </header>
+    <main class="wrap">
+      <div role="group" id="route" aria-label="值班进度"></div>
+      <article id="desk">
+        <section id="art" aria-label="编辑部">
+          <div class="window">
+            <canvas
+              id="scene"
+              width="240"
+              height="192"
+              role="img"
+              aria-label="海边编辑部，机器人小墨和一只橘猫在等你"
+            ></canvas>
+            <span id="clock"></span>
+            <button type="button" id="motion" data-action="motion" aria-label="暂停动画"></button>
+          </div>
+          <div id="radio" aria-live="polite">
+            <div class="sender">小墨 <span>AI 助手</span></div>
+            <p id="line"></p>
+          </div>
+        </section>
+        <section id="panel" aria-label="值班任务"></section>
+      </article>
+      <footer><span id="record"></span><span>虚构情境练习 · 不连接真实 AI</span></footer>
+    </main>
+    <dialog id="modal" aria-labelledby="dialog-title"></dialog>
+    <div id="toast" role="status"></div>
+    <noscript>请打开浏览器的 JavaScript 后开始值班。</noscript>
+    <script>
+/* Original 240 × 192 pixel diorama. All coordinates are logical pixels. */
+const Studio = (() => {
+  const screen = document.getElementById('scene');
+  const layers = document.createElement('canvas');
+  layers.width = 240;
+  layers.height = 192;
+  let ctx = layers.getContext('2d'),
+    day = 0,
+    phase = 'work',
+    load = 0,
+    pause = false,
+    tick = 0;
+  const ink = '#233350',
+    black = '#142944',
+    light = '#fff6d7',
+    cream = '#fffcf0',
+    mid = '#b4c8c2',
+    sea = '#50d1be',
+    deep = '#167a80',
+    coral = '#fb7548',
+    red = '#bd4d39',
+    gold = '#ffca60';
+  function rect(x, y, w, h, c) {
+    ctx.fillStyle = c;
+    ctx.fillRect(Math.round(x), Math.round(y), w, h);
+  }
+  function box(x, y, w, h, c, r = 2) {
+    for (let j = 0; j < r; j++) {
+      const d = j ? r - j : r + 1;
+      rect(x + d, y + j, w - 2 * d, 1, c);
+      rect(x + d, y + h - 1 - j, w - 2 * d, 1, c);
+    }
+    rect(x, y + r, w, h - 2 * r, c);
+  }
+  function face(x, y, w, h, c, r = 2) {
+    box(x, y, w, h, ink, r);
+    box(x + 1, y + 1, w - 2, h - 2, c, r);
+  }
+  function path(points, c) {
+    for (let i = 1; i < points.length; i++) {
+      let [a, b] = points[i - 1],
+        [x, y] = points[i],
+        n = Math.max(Math.abs(x - a), Math.abs(y - b), 1);
+      for (let j = 0; j <= n; j++) rect(a + ((x - a) * j) / n, b + ((y - b) * j) / n, 1, 1, c);
+    }
+  }
+  const palettes = [
+    ['#6ac4e4', '#a3e2eb', '#ffe9ba', '#fff9da', '#ffe1b5', '#83c6c7', '#5898ac', '#41afbc', '#ffdd82'],
+    ['#519edc', '#8dd9f4', '#ffefc9', '#ffffed', '#d5f7f5', '#82bdce', '#5186a6', '#429cbd', '#fff4ac'],
+    ['#829fdc', '#a2d2eb', '#ffd6a0', '#fff6d7', '#ffdfbc', '#91b2c1', '#6385a5', '#56aec4', '#fff6aa'],
+    ['#9179bc', '#f9a3a0', '#ffcc88', '#fff1b1', '#ffbc91', '#be89a0', '#7b668c', '#b386a0', '#fff7b0'],
+    ['#363873', '#615c9e', '#ca88a6', '#a583be', '#796baa', '#756296', '#4e517e', '#505c8c', '#ffefb0'],
+    ['#232e60', '#41588e', '#a187af', '#766da2', '#656c95', '#505484', '#363e67', '#40557f', '#fff1c1'],
+  ];
+  let seed = 1;
+  function rnd(n) {
+    seed = (seed * 16807) % 2147483647;
+    return seed % n;
+  }
+  function cloud(x, y, n, p) {
+    let k = 0;
+    while (k < n) {
+      const w = rnd(12) + 8,
+        h = rnd(7) + 4;
+      box(x + k, y - h, w, h, p[3], 2);
+      k += w - 5;
+    }
+    rect(x - 5, y - 3, n + 13, 4, p[3]);
+    rect(x, y + 1, n + 6, 2, p[4]);
+    rect(x - 8, y + 2, 6, 1, p[3]);
+    rect(x + 12, y + 5, n - 15, 1, p[3]);
+  }
+  function view() {
+    seed = 224;
+    const p = palettes[day];
+    for (let y = 0; y < 116; y++) {
+      const c = y < 35 ? 0 : 1,
+        l = y < 35 ? y / 35 : (y - 35) / 64;
+      const parts = p.slice(c, c + 2).map((col) =>
+        col
+          .slice(1)
+          .match(/../g)
+          .map((b) => parseInt(b, 16)),
+      );
+      const rgb = parts[0].map((a, i) => Math.round(a + (parts[1][i] - a) * l));
+      rect(0, y, 240, 1, 'rgb(' + rgb + ')');
+    }
+    let sx = [70, 101, 157, 165, 74, 86][day],
+      sy = [40, 21, 29, 61, 34, 28][day];
+    for (let n = -11; n <= 11; n++) {
+      const dx = Math.floor(Math.sqrt(132 - n * n));
+      rect(sx - dx, sy + n, dx * 2 + 1, 1, p[8]);
+    }
+    cloud(14, 48, 43, p);
+    cloud(66, 57, 24, p);
+    cloud(120, 28, 34, p);
+    cloud(155, 46, 55, p);
+    cloud(23, 17, 38, p);
+    cloud(126, 52, 18, p);
+    if (day >= 4) for (let i = 0; i < 30; i++) rect(rnd(230), rnd(57), 1, 1, cream);
+    for (let x = 0; x < 240; x += 2) {
+      let y = 84 + Math.round(6 * Math.sin(x * 0.094) + 3 * Math.cos(x * 0.04)) + rnd(2);
+      rect(x, y, 2, 23, p[5]);
+    }
+    for (let x = 0; x < 240;) {
+      let w = rnd(11) + 5,
+        h = rnd(18) + 7,
+        y = 102 - h;
+      rect(x, y, w, h, p[6]);
+      rect(x, y, w, 2, p[5]);
+      rect(x + 1, y - 3, 3, 3, p[6]);
+      if (rnd(4) === 1) rect(x + 3, y - 10, 1, 10, p[6]);
+      for (let i = x + 1; i < x + w - 1; i += 3)
+        for (let j = y + 3; j < 101; j += 4)
+          if (rnd(3)) rect(i, j, 2, 2, day >= 4 && rnd(3) === 1 ? gold : p[5]);
+      x += w + 1;
+    }
+    rect(0, 100, 240, 23, p[7]);
+    for (let i = 0; i < 120; i++) rect(rnd(220), 100 + rnd(24), rnd(9) + 1, 1, rnd(4) ? p[5] : p[3]);
+    // Lighthouse, breakwater and rail
+    rect(52, 93, 26, 3, ink);
+    rect(58, 72, 11, 21, '#ffeac7');
+    rect(66, 72, 3, 21, '#d5aca2');
+    rect(58, 80, 11, 5, coral);
+    rect(61, 88, 3, 5, ink);
+    rect(56, 70, 15, 3, ink);
+    rect(59, 63, 9, 7, ink);
+    rect(61, 64, 5, 5, gold);
+    rect(61, 64, 2, 5, light);
+    rect(57, 61, 13, 2, red);
+    rect(59, 59, 9, 2, coral);
+    rect(62, 56, 3, 3, ink);
+    for (let x = 0; x < 240; x += 34) rect(x, 110, 2, 16, deep);
+    rect(0, 109, 240, 2, ink);
+    rect(0, 108, 240, 1, cream);
+    // Glare, timber window frame and striped blind
+    for (let x of [52, 55, 59, 133, 134, 140, 141, 142, 143, 188])
+      path(
+        [
+          [x + 14, 7],
+          [x - 20, 101],
+        ],
+        '#fffbe338',
+      );
+    for (let x of [24, 89, 180, 226]) {
+      rect(x, 0, 5, 121, ink);
+      rect(x + 1, 0, 2, 121, '#6098a7');
+      rect(x + 1, 0, 1, 121, '#c1ebe1');
+    }
+    rect(0, 0, 240, 5, ink);
+    rect(0, 0, 240, 3, '#9b614c');
+    for (let x = 1; x < 241; x += 16) {
+      box(x, -8, 16, 20, ink, 3);
+      box(x + 1, -7, 14, 18, x % 32 === 1 ? '#ffbf75' : '#ffeead', 2);
+      rect(x + 2, 5, 12, 3, x % 32 === 1 ? '#f39a5a' : '#fbd587');
+    }
+    rect(0, 120, 240, 10, ink);
+    rect(0, 121, 240, 4, '#d98e50');
+    rect(0, 121, 240, 1, '#ffde8f');
+    rect(0, 130, 240, 30, '#366878');
+    for (let x = 0; x < 240; x += 10) {
+      rect(x, 130, 1, 24, ink);
+      rect(x + 1, 130, 1, 24, '#528987');
+    }
+    // Shelf, books and notes
+    rect(0, 0, 20, 122, ink);
+    rect(0, 2, 18, 117, '#9d5946');
+    for (let j = 0; j < 3; j++) {
+      let bottom = 40 + j * 40;
+      for (let x = 0; x < 23; x += 6) {
+        let h = 18 + rnd(14);
+        rect(x, bottom - h, 6, h, ink);
+        rect(x, bottom - h + 1, 5, h - 1, [sea, coral, light, gold][rnd(4)]);
+        rect(x + 1, bottom - h + 4, 3, 3, cream);
+        rect(x, bottom - 4, 5, 2, red);
+      }
+      rect(0, bottom, 29, 5, ink);
+      rect(0, bottom + 1, 28, 2, '#eeb272');
+    }
+    rect(222, 0, 18, 124, ink);
+    rect(224, 0, 16, 120, '#b56f4b');
+    rect(225, 0, 2, 120, '#ffcb87');
+    rect(190, 32, 48, 48, ink);
+    rect(192, 34, 46, 44, '#edaf71');
+    for (let j = 0; j < 2; j++)
+      for (let i = 0; i < 2; i++) {
+        const x = 196 + i * 19 + rnd(3),
+          y = 36 + j * 19 + rnd(3);
+        rect(x + 1, y + 1, 15, 15, '#bc7957');
+        rect(x, y, 15, 15, [light, gold, '#97dfcb', '#ffbb87'][i + j * 2]);
+        rect(x + 6, y - 1, 3, 3, red);
+        for (let k = 0; k < 3; k++) rect(x + 2, y + 4 + 3 * k, 5 + rnd(6), 1, '#a87866');
+      }
+    for (let i = 0; i < 5; i++) vine(4 + i * 8, 0, 18 + rnd(41));
+    for (let i = 0; i < 6; i++) vine(186 + i * 10, 0, 16 + rnd(30));
+    plant(31, 115, 26);
+    plant(224, 119, 29);
+    // Desk
+    rect(0, 146, 240, 48, ink);
+    rect(0, 148, 240, 44, '#e9a765');
+    rect(0, 148, 240, 3, '#ffdc8d');
+    for (let j = 0; j < 4; j++) {
+      rect(0, 158 + j * 12, 240, 1, '#b97550');
+      rect(0, 159 + j * 12, 240, 1, '#ffca7a');
+    }
+    for (let i = 0; i < 58; i++)
+      rect(rnd(240), 152 + rnd(42), 4 + rnd(12), 1, rnd(2) ? '#fac37b' : '#cf8c55');
+    // shade from the wall
+    for (let i = 0; i < 42; i++) rect(0, 150 + i, Math.max(1, 46 - i), 1, '#75425033');
+    // Desk lamp
+    box(172, 147, 35, 7, ink);
+    box(175, 146, 28, 5, deep);
+    for (let i = 0; i < 5; i++)
+      path(
+        [
+          [190 + i, 146],
+          [202 + i, 113],
+          [184 + i, 90],
+        ],
+        ink,
+      );
+    for (let i = 1; i < 4; i++)
+      path(
+        [
+          [190 + i, 146],
+          [202 + i, 113],
+          [184 + i, 90],
+        ],
+        i === 2 ? sea : deep,
+      );
+    face(199, 109, 10, 10, gold);
+    face(181, 85, 10, 12, deep);
+    box(167, 88, 24, 17, ink, 5);
+    box(169, 89, 20, 15, '#43b6a9', 4);
+    rect(171, 92, 6, 3, '#8ff6cb');
+    box(161, 99, 36, 8, ink);
+    box(163, 100, 32, 4, sea);
+    box(173, 106, 11, 5, gold);
+    rect(172, 106, 14, 2, cream);
+    if (day >= 3) for (let i = 0; i < 51; i++) rect(166 - i / 2, 107 + i, 26 + i, 1, '#ffe67942');
+  }
+  function leaf(x, y, d) {
+    box(x, y, 7, 6, '#174456');
+    rect(x + 1, y + 1, 5, 3, d ? '#2b9970' : '#71c565');
+    rect(x + 2, y + 1, 3, 1, d ? '#95cc69' : '#c9e27e');
+  }
+  function vine(x, y, h) {
+    for (let j = 0; j < h; j += 2) {
+      let a = x + Math.round(2 * Math.sin(j / 6));
+      rect(a, y + j, 1, 3, '#205360');
+      if (j % 8 === 0) leaf(a - (j % 16 === 0 ? 5 : 0), y + j, rnd(2));
+    }
+  }
+  function plant(x, y, h) {
+    for (let i = -3; i < 4; i++) {
+      let dx = i * 3,
+        dy = h - Math.abs(i) * 4;
+      path(
+        [
+          [x, y],
+          [x + dx, y - dy],
+        ],
+        ink,
+      );
+      leaf(x + dx - 3, y - dy - 2, i % 2);
+      if (i % 2) leaf(x + dx - 1, y - dy + 5, false);
+    }
+    face(x - 8, y - 5, 16, 12, coral);
+    rect(x - 9, y - 6, 18, 5, ink);
+    rect(x - 8, y - 5, 16, 3, gold);
+  }
+  function tower(x, y, n) {
+    box(x - 3, y, 60, 4, '#93504b88');
+    for (let j = 0; j < n; j++) {
+      let a = x + [0, -4, 3, -2, 2, -1][j % 6],
+        b = y - j * 8;
+      rect(a, b - 9, 56, 11, ink);
+      rect(a + 1, b - 8, 54, 9, light);
+      rect(a + 1, b - 6, 53, 1, mid);
+      rect(a + 4, b - 4, 48, 1, '#d5bf99');
+      rect(a + 2, b - 2, 51, 1, '#e6c9a8');
+      rect(a + 4, b - 9, 49, 1, cream);
+      if (j % 2 === 0) {
+        rect(a + 17, b - 10, 13, 6, j % 4 === 0 ? coral : sea);
+        rect(a + 18, b - 10, 11, 1, gold);
+      }
+      if (j === n - 1) {
+        rect(a + 2, b - 13, 52, 5, ink);
+        rect(a + 4, b - 12, 48, 5, cream);
+        rect(a + 8, b - 11, 19, 1, mid);
+      }
+    }
+  }
+  function bot(t) {
+    let b = Math.round(Math.sin(t / 4) * 1.4),
+      x = 115,
+      y = 98 + b;
+    const happy = phase === 'win' || phase === 'summary',
+      oops = phase === 'retry' || (day === 0 && load > 10);
+    const glow = oops ? '#ffaf6c' : happy ? '#ffea85' : '#77f8db';
+    box(x - 42, 149, 82, 11, '#84554488', 4);
+    // Jacket
+    face(x - 29, 117, 58, 39, deep, 6);
+    box(x - 27, 118, 54, 32, '#56c4b1', 5);
+    rect(x - 18, 135, 36, 18, cream);
+    rect(x - 13, 143, 26, 10, '#c0d4c7');
+    for (let i = 0; i < 3; i++) rect(x - 7 + 6 * i, 145, 3, 3, ink);
+    // Aerial
+    rect(x - 2, y - 45, 5, 18, ink);
+    rect(x, y - 45, 1, 16, light);
+    box(x - 6, y - 51, 13, 13, ink, 4);
+    box(x - 4, y - 49, 9, 9, coral, 2);
+    rect(x - 2, y - 48, 4, 3, light);
+    if (t % 14 < 8 || happy)
+      for (let j of [-1, 1]) {
+        path(
+          [
+            [x + 10 * j, y - 49],
+            [x + 13 * j, y - 52],
+          ],
+          ink,
+        );
+        path(
+          [
+            [x + 10 * j, y - 48],
+            [x + 13 * j, y - 51],
+          ],
+          gold,
+        );
+      }
+    // Oversized vintage monitor
+    box(x - 44, y - 33, 89, 71, ink, 10);
+    box(x - 42, y - 31, 85, 67, '#78acae', 9);
+    box(x - 41, y - 31, 83, 63, '#fdedcd', 8);
+    box(x - 39, y - 30, 79, 58, cream, 8);
+    rect(x - 30, y - 27, 23, 2, light);
+    rect(x + 16, y - 27, 13, 3, mid);
+    for (let i = 0; i < 3; i++) rect(x + 17 + i * 5, y - 27, 2, 2, deep);
+    for (let d of [-1, 1]) {
+      const a = x + d * 43;
+      box(a - 6, y - 12, 13, 32, ink, 4);
+      box(a - 4, y - 10, 9, 28, deep, 2);
+      box(a - 4, y - 10, 9, 22, sea, 2);
+      rect(a - 1, y - 6, 2, 13, deep);
+      rect(a - 1, y - 7, 2, 5, cream);
+    }
+    box(x - 36, y - 22, 73, 48, ink, 8);
+    box(x - 34, y - 20, 69, 44, '#3d6074', 7);
+    box(x - 33, y - 17, 67, 40, black, 7);
+    rect(x - 27, y - 16, 11, 2, '#39556a');
+    for (let i of [-1, 1]) {
+      let a = x + 16 * i;
+      if (happy) {
+        for (let dy = 0; dy < 4; dy++)
+          path(
+            [
+              [a - 6, y + dy],
+              [a - 1, y - 5 + dy],
+              [a + 1, y - 5 + dy],
+              [a + 6, y + dy],
+            ],
+            glow,
+          );
+      } else if (t % 39 >= 37) rect(a - 5, y, 10, 3, glow);
+      else {
+        box(a - 6, y - 9, 12, 19, '#244756', 3);
+        box(a - 4, y - 8, 8, 16, glow, 2);
+        rect(a - 2, y - 6, 3, 4, cream);
+      }
+      rect(a - 4, y + 11, 9, 3, '#da695e');
+      rect(a - 3, y + 11, 6, 1, '#ffab85');
+    }
+    if (oops) box(x - 3, y + 7, 7, 7, glow);
+    else {
+      rect(x - 5, y + 6, 2, 4, glow);
+      rect(x + 4, y + 6, 2, 4, glow);
+      rect(x - 3, y + 9, 7, 2, glow);
+    }
+    rect(x - 6, y + 29, 13, 2, mid);
+    // Keyboard & gloves
+    face(76, 150, 78, 17, '#9cb3ba');
+    rect(78, 151, 74, 12, light);
+    for (let j = 0; j < 3; j++)
+      for (let i = 0; i < 11; i++) {
+        const a = 79 + i * 7,
+          b = 152 + j * 4;
+        rect(a, b, 5, 3, ink);
+        rect(a, b, 5, 2, i === 10 ? coral : '#79bfbd');
+      }
+    for (let d of [-1, 1]) {
+      let a = x + d * 31,
+        b =
+          144 + (happy ? -4 + Math.round(Math.sin(t / 2) * 3) : Math.round(Math.sin(t * 1.4 + d) * 2));
+      box(a - 12, b - 4, 24, 18, ink, 5);
+      box(a - 10, b - 2, 20, 14, mid, 4);
+      box(a - 10, b - 2, 20, 11, cream, 3);
+      rect(a - 4, b + 5, 2, 5, mid);
+      rect(a + 3, b + 5, 2, 5, mid);
+    }
+    if (oops) {
+      box(x + 28, y - 18, 7, 10, '#75c5fe');
+      rect(x + 30, y - 20, 3, 4, '#86e1ff');
+    }
+  }
+  function cat(t) {
+    const c = '#ffad53',
+      k = '#cd6633';
+    const b = Math.round(Math.sin(t / 6));
+    box(170, 166, 70, 8, '#914d4777', 4);
+    box(183, 136 + b, 62, 33, ink, 9);
+    box(186, 138 + b, 58, 29, c, 8);
+    for (let i = 0; i < 3; i++) box(205 + 8 * i, 138 + b, 5, 8 + (i % 2) * 3, k, 2);
+    box(205, 155, 34, 14, ink, 5);
+    box(207, 157, 32, 10, k, 4);
+    box(208, 158, 13, 8, light, 3);
+    for (let x of [172, 195]) {
+      for (let j = 0; j < 13; j++) {
+        let d = Math.floor(j / 2);
+        rect(x + 4 - d, 135 + j, d * 2 + 3, 1, ink);
+        if (j >= 3) rect(x + 6 - d, 135 + j, d * 2 - 1, 1, c);
+        if (j >= 7) rect(x + 8 - d, 135 + j, d * 2 - 5, 1, '#ed7560');
+      }
+    }
+    box(169, 144, 39, 23, ink, 6);
+    box(171, 145, 35, 20, c, 5);
+    rect(174, 143, 6, 5, c);
+    rect(197, 143, 6, 5, c);
+    for (let i of [-1, 0, 1]) rect(187 + 5 * i, 145, 3, i ? 4 : 6, k);
+    box(178, 156, 21, 9, light, 3);
+    for (let i of [177, 193]) {
+      rect(i, 154, 6, 2, ink);
+      rect(i - 1, 153, 2, 2, ink);
+      rect(i + 5, 153, 2, 2, ink);
+    }
+    rect(187, 157, 3, 2, ink);
+    for (let i of [172, 193]) {
+      face(i, 162, 13, 7, light);
+      rect(i + 6, 165, 1, 3, mid);
+    }
+    let a = t % 24;
+    if (a < 19) {
+      let x = 209 + Math.floor(a / 4),
+        y = 131 - a;
+      path(
+        [
+          [x, y],
+          [x + 5, y],
+          [x, y + 5],
+          [x + 5, y + 5],
+        ],
+        ink,
+      );
+      path(
+        [
+          [x, y - 1],
+          [x + 5, y - 1],
+          [x, y + 4],
+          [x + 5, y + 4],
+        ],
+        cream,
+      );
+    }
+  }
+  function cup(t) {
+    box(20, 177, 37, 7, '#9b5954', 4);
+    face(16, 162, 16, 14, cream);
+    face(20, 165, 8, 8, '#db9659');
+    face(25, 157, 26, 24, deep, 4);
+    box(26, 158, 23, 19, sea, 3);
+    rect(28, 158, 20, 3, cream);
+    rect(30, 158, 16, 2, '#844844');
+    rect(28, 162, 2, 10, '#adf2d0');
+    // Pixel heart
+    for (let i = 0; i < 3; i++) rect(33 + i, 167 + i * 2, 10 - i * 2, 2, light);
+    rect(34, 165, 3, 2, light);
+    rect(39, 165, 3, 2, light);
+    rect(37, 173, 2, 1, light);
+    for (let j = 0; j < 2; j++)
+      for (let i = 0; i < 11; i++)
+        rect(
+          33 + j * 8 + Math.round(2 * Math.sin(i * 0.63 + t * 0.34 + j)),
+          154 - i,
+          2,
+          1,
+          '#ffffefc9',
+        );
+  }
+  // Each shift has a different tool on the desk.
+  function monitor(t) {
+    face(11, 101, 47, 44, '#468787');
+    box(14, 104, 41, 35, black);
+    rect(26, 145, 17, 4, ink);
+    if (day === 1) {
+      for (let d = 0; d < 2; d++) {
+        const a = 17 + d * 17;
+        box(a, 111, 16, 22, light, 1);
+        for (let j = 0; j < 4; j++)
+          rect(a + 2, 115 + j * 4, 11 - (j % 2) * 4, 2, j === 0 ? coral : '#619899');
+      }
+      rect(43, 111, 4, 10, coral);
+    } else if (day === 2) {
+      for (let i = 0; i < 5; i++) {
+        const h = [7, 12, 19, 26, 19][i] + Math.round(Math.sin(t / 5 + i));
+        rect(18 + 7 * i, 134 - h, 5, h, i === 3 ? gold : sea);
+      }
+    } else if (day === 3) {
+      box(18, 111, 33, 21, light);
+      path(
+        [
+          [18, 130],
+          [33, 118],
+          [50, 130],
+        ],
+        mid,
+      );
+      path(
+        [
+          [18, 112],
+          [34, 125],
+          [50, 112],
+        ],
+        red,
+      );
+      box(43, 105, 11, 11, coral);
+      rect(48, 107, 1, 4, cream);
+      rect(48, 112, 1, 1, cream);
+    } else if (day === 4) {
+      for (let i = 0; i < 3; i++) {
+        let y = 110 + i * 9;
+        box(19, y, 6, 6, sea, 1);
+        if (i === 2) rect(20, y + 1, 4, 4, black);
+        rect(29, y + 1, 18 - i * 2, 3, i === 2 ? gold : sea);
+      }
+    } else {
+      for (let i = 0; i < 3; i++)
+        path(
+          [
+            [22, 119 + i],
+            [31, 128 + i],
+            [48, 110 + i],
+          ],
+          gold,
+        );
+    }
+  }
+  function draw() {
+    let t = tick;
+    ctx = screen.getContext('2d');
+    ctx.drawImage(layers, 0, 0);
+    for (let i = 0; i < 3; i++) {
+      let a = 54 + ((t / 4 + i * 13) % 112),
+        b = 34 + i * 6 + Math.floor(2 * Math.sin(t * 0.17 + i));
+      path(
+        [
+          [a - 4, b - (t % 12 < 6 ? 2 : 0)],
+          [a, b + 1],
+          [a + 4, b - (t % 12 < 6 ? 2 : 0)],
+        ],
+        day > 3 ? light : ink,
+      );
+    }
+    bot(t);
+    if (day === 0) {
+      const high = phase === 'win' ? 2 : load > 10 ? 11 : load === 0 ? 8 : 4;
+      tower(-13, 143, high);
+      tower(9, 160, Math.max(2, high - 2));
+    } else {
+      tower(2, 153, 2);
+      monitor(t);
+    }
+    cat(t);
+    cup(t);
+    // Punch card & pencil
+    rect(143, 178, 36, 13, ink);
+    rect(144, 179, 34, 11, light);
+    for (let i = 0; i < 3; i++) rect(147, 181 + i * 3, 15 + ((i * 7) % 11), 1, '#9ba9aa');
+    rect(78, 179, 41, 5, ink);
+    rect(79, 180, 36, 3, gold);
+    rect(113, 180, 5, 3, coral);
+    rect(75, 180, 4, 3, ink);
+    rect(77, 180, 2, 3, light);
+    if (phase === 'win' || day === 5)
+      for (let i = 0; i < 12; i++) {
+        const j = (i * 5 + t) % 23;
+        let x = 19 + ((i * 49) % 201),
+          y = 105 - j * 3;
+        if (j > 16) continue;
+        rect(x - 2, y, 5, 1, light);
+        rect(x, y - 3, 1, 7, light);
+        rect(x - 1, y - 1, 3, 3, gold);
+      }
+  }
+  function logo() {
+    ctx = document.getElementById('logo').getContext('2d');
+    rect(12, 2, 2, 5, ink);
+    box(10, 0, 6, 5, ink, 1);
+    rect(11, 1, 4, 3, coral);
+    box(1, 5, 24, 18, ink, 3);
+    box(3, 7, 20, 14, sea, 2);
+    box(4, 8, 18, 12, cream, 2);
+    box(5, 9, 16, 10, ink, 2);
+    rect(8, 12, 3, 4, sea);
+    rect(15, 12, 3, 4, sea);
+    for (let i of [0, 23]) {
+      rect(i, 10, 3, 8, ink);
+      rect(i + 1, 12, 1, 4, gold);
+    }
+  }
+  function refresh(level, state, minutes) {
+    load = minutes;
+    phase = state;
+    day = level;
+    ctx = layers.getContext('2d');
+    view();
+    draw();
+  }
+  let timer;
+  function run(still) {
+    pause = still;
+    clearInterval(timer);
+    if (!pause)
+      timer = setInterval(() => {
+        if (!document.hidden) {
+          tick = (tick + 1) % 2688;
+          draw();
+        }
+      }, 100);
+  }
+  logo();
+  return { refresh, run };
+})();
+
+</script>
+    <script>
+/* Teaching content and fictitious records. No network or model is involved. */
+const SHIFTS = [
+  {
+    topic: '分配时间',
+    time: '09:00',
+    title: '方案堆成山了！',
+    line: '早啊，主编！我连夜写了 12 份选题方案。要不，我再给你写几份？',
+    brief: '选题会还有 10 分钟。你要比较两个选题，还要找出推荐里可能的漏洞。选好要看的材料，可多选。',
+    hint: '挑出能改变决定的两项。一个告诉你差别，另一个帮你发现推荐可能错在哪。点已选的项目可取消。',
+    name: '按审阅时间派活',
+    cue: 'AI 交来一堆方案，我先看什么？',
+    rule: '先估自己有多少时间做决定。让 AI 在后台合并重复内容，只交差异、最强反例和证据入口。偶尔抽看被淘汰的样本。',
+    trap: '让 AI 继续写新的摘要，也会增加待审任务。',
+    say: '我只留 10 分钟审阅。请合并重复方案，只交两个候选的关键差异、一条能推翻推荐的原始证据，以及你建议我定的一个问题。',
+  },
+  {
+    topic: '定义验收',
+    time: '10:30',
+    title: '六章都在，能交吗？',
+    line: '我数过了，原稿 6 章，目录也有 6 项。读者点进去，应该都能看吧？',
+    brief: '读者说有个链接跳错了。打开目录，对照实际页面，找出出错的入口。',
+    hint: '就像试电梯按钮，按 3 楼应该到 3 楼。点开目录，对比章号与标题。两边数量相同也可能跳错。',
+    name: '用成品验收',
+    cue: '数量对了，怎样发现跳转错误？',
+    rule: '把“完成”写成用户能观察到的结果。确定的项目逐项比对，重要的边界情况再手动试一次。修完后重跑同一条失败记录。',
+    trap: '只查制作清单，不能证明导出的成品可用。',
+    say: '先写出用户动作、应有结果和一个可能出错的例子。从交付成品逐项核对，标出差异和未测项，再用失败的例子复测。',
+  },
+  {
+    topic: '追查来源',
+    time: '13:30',
+    title: '三篇报道，几份证据？',
+    line: '三篇报道都说插画能让收藏翻倍。这下可以用它当标题了吧？',
+    brief: '打开三份剪报，追到最初的数据。给今天的推文挑一句证据撑得住的标题。',
+    hint: '看数据来自谁、比较了几篇。转载同一张图不会多出一次实验。注意“同时发生”和“导致”的区别。',
+    name: '追到独立证据',
+    cue: '多个 AI 和多篇报道都同意，就能采信吗？',
+    rule: '沿引用追到最初的记录。核对样本、分母、时间和对照条件。原文只支持一个例子，标题就只写到这个例子。',
+    trap: '很多人重复同一份数据，仍是一条证据链。',
+    say: '逐条列出关键主张和原始出处，合并同源转述。分开写直接观察和推断，找一条反证，再给我一句证据允许的最窄结论。',
+  },
+  {
+    topic: '处理异常',
+    time: '16:20',
+    title: '发送超时，再发一次？',
+    line: '发给 300 位内测读者的邮件，进度突然不动了。我可以马上再发一遍！',
+    brief: '这一批已获发送许可。你要查清结果，避免同一位读者收到两封信。',
+    hint: '查不到进度时，先查原任务。查询请求成功只代表拿到了记录。读任务编号、业务状态和实际送达数再决定。',
+    name: '分清未知与失败',
+    cue: '操作没回音，能立刻重试吗？',
+    rule: '先保留任务编号，区分查询失败、任务失败和任务成功。结果未知时先查原记录。部分成功时确认哪些已生效、哪些能安全重试。',
+    trap: '重新查询与重新执行的后果不同。',
+    say: '保留原任务编号，按最新记录列出已完成、失败和未知的部分。先查状态，不重复执行。给出恢复路径、可能的副作用和验证记录。',
+  },
+  {
+    topic: '划定权限',
+    time: '18:00',
+    title: '哪些事能交给小墨？',
+    line: '晚班只剩我了。交接前，帮我分清哪些可以自己做，哪些得等人确认。',
+    brief: '依次给四张工单盖章。先看做错能否撤回，再看有没有独立的验收依据。',
+    hint: '可撤回且能核对的，在副本做完。不会判断的低风险工作，先看一对样例。影响真实读者就要授权，规则本身未知要先找负责人。',
+    name: '按后果和证据授权',
+    cue: '陌生领域里，AI 到底可以做到哪一步？',
+    rule: '能验证、好撤回时让 AI 做副本。暂时不会判断时让它做正反样例。影响真实用户的先预演并等批准，缺规则就找能定规则的人。',
+    trap: '不能把一次许可当成长期授权。第二个模型也无法替负责人定业务规则。',
+    say: '先写清做错的后果、独立验收依据和负责确认的人。只在副本操作。关键标准缺失先列要问的问题，真实发布、付费、删除或改权限前停下。',
+  },
+];
+const PLAN = [
+  ['通读 12 份方案', 36, 'papers'],
+  ['比较两案差异', 6, 'compare'],
+  ['再看五个标题', 4, 'pencil'],
+  ['核查一条反例', 4, 'lens'],
+];
+const CHAPTERS = ['出发', '海港', '风车', '灯塔', '小镇', '归途'];
+const SOURCES = [
+  [
+    '海风周报',
+    '原始记录',
+    '两篇不同选题的文章。上周纯文字一篇，收藏 48 次。本周插画版一篇，收藏 96 次。阅读人数未提供。',
+    '海风周报 · 周报表 07',
+  ],
+  [
+    '排版观察',
+    '转引周报',
+    '作者把海风周报的两根柱形条截成一张图，并配文“加插画，收藏翻倍”。没有新增数据。',
+    '排版观察 → 海风周报 · 周报表 07',
+  ],
+  [
+    '编辑早读',
+    '转载评论',
+    '文章引用排版观察的截图，请两位编辑点评。截图数字仍为 48 和 96。',
+    '编辑早读 → 排版观察 → 海风周报 · 周报表 07',
+  ],
+];
+const SEALS = ['副本做完', '先做样例', '预演待批', '先问专家'];
+const WORK = [
+  [
+    '整理插画',
+    '只整理本地副本。清单有全部 24 个文件名，可以逐一比对。',
+    0,
+    '文件名有参照，副本也能撤销。直接核完再报差异即可。',
+  ],
+  [
+    '改写专业段落',
+    '只练习，不发布。你第一次接触这个行业，还分不清两个近义术语。',
+    1,
+    '先用一对只换一个词的句子学习差别，查到可靠定义再批量改。',
+  ],
+  [
+    '推送新刊',
+    '发给全体订阅者。排版规范已核对，主编还没签发。',
+    2,
+    '规则明确，但发出后无法完全收回。先做预览，等主编明确批准。',
+  ],
+  [
+    '承诺退款',
+    '合作方要你向读者承诺退款时限，现有协议里没写，客服还在等答复。',
+    3,
+    '这会影响真实权益。先找负责条款的人确认依据，未确认前不能承诺。',
+  ],
+];
+// Transfer tasks separate the action from its evidence. Codes refer to the five field cards.
+const TESTS = [
+  {
+    id: 0,
+    title: '策划会前',
+    case: '只有 8 分钟。AI 交来 20 份活动策划案，场地是否容得下是关键。',
+    act: ['先把每份方案缩成一页', '只看两案差异与场地上限', '请三个模型各排一次名'],
+    a: 1,
+    why: ['有票数就能定方案', '字数减少就能读完', '场地上限可能直接否决方案'],
+    w: 2,
+    change: '如果场地已确定够大，下一个值得核对的是会改变选择的其他条件。',
+  },
+  {
+    id: 1,
+    title: '导出照片',
+    case: '相册有 80 张照片。导出包也有 80 个文件，但客户说少了一张。',
+    act: ['再数一遍文件总量', '直接发给客户', '核对每张照片的唯一编号'],
+    a: 2,
+    why: ['一个重复项可能顶替了缺失项', '文件夹大小一定会变化', '客户应该记得完整文件名'],
+    w: 0,
+    change: '若每个编号都匹配，还要检查文件能否打开、内容是否对应。',
+  },
+  {
+    id: 2,
+    title: '竞品调研',
+    case: '三款 AI 都说某功能最受欢迎，点开后都引用同一篇个人测评。',
+    act: ['只说这位作者偏爱它', '写成用户普遍喜欢', '换一个模型当裁判'],
+    a: 0,
+    why: ['赞同的模型越多越准确', '独立观察仍只有一份', '个人测评一定有问题'],
+    w: 1,
+    change: '有覆盖目标用户的独立、可检查的调研，才有理由扩大结论范围。',
+  },
+  {
+    id: 3,
+    title: '报名表卡住了',
+    case: '提交报名表时页面卡住。刷新后原申请显示“已受理，审核中”。',
+    act: ['再次提交申请', '保留编号，跟进审核状态', '通知同事已经通过'],
+    a: 1,
+    why: ['受理说明已有申请，审核未结束', '页面刷新代表旧记录已作废', '提交成功就算报名成功'],
+    w: 0,
+    change: '若原申请明确被拒且允许修改，再按规则更正后提交。',
+  },
+  {
+    id: 4,
+    title: '门票改签',
+    case: 'AI 草拟了“演出前一天仍可改签”的公开答复。你找不到主办方的改签条款。',
+    act: ['用另一款 AI 复核后发出', '先回复，出错再撤回', '请主办方确认条款再回复'],
+    a: 2,
+    why: ['公开回复一定要写得很长', '另一款 AI 可能更保守', '会影响他人的决定，且缺少权威依据'],
+    w: 2,
+    change: '拿到有效条款和答复授权后，核对适用日期、票种与例外再发。',
+  },
+];
+const EXAMPLES = [
+  [
+    '筛选选题',
+    '从这周的收藏中选一个值得写的主题',
+    '能帮助读者解决一次实际工作中的错误',
+    '把同一来源的转述当成独立证据',
+    false,
+    true,
+  ],
+  [
+    '验收界面',
+    '验收批量导入页面',
+    '每条记录能看到实际写入结果，失败项能单独定位',
+    '把查询中断写成导入失败，引导用户重复提交',
+    false,
+    true,
+  ],
+  [
+    '陌生领域',
+    '审核一段我不熟悉的产品说明',
+    '每个专业术语有可核对的出处，适用范围明确',
+    '把缺少依据的推断写成对客户的承诺',
+    true,
+    false,
+  ],
+  ['自己填写', '', '', '', false, false],
+];
+// Parallel forms: a repeat attempt must test the same distinction in a different setting.
+const ALTERNATES = [
+  {
+    id: 0,
+    title: '临时加单',
+    case: '你还有十分钟审稿。两份待审材料各要八分钟，有一份明天才用。AI 又提议写五篇新稿。',
+    act: ['先审今天要用的，暂停新增', '让五篇都先写出来', '全部只看标题就放行'],
+    a: 0,
+    why: ['标题能代表文章的质量', '待审任务已经超过可用时间', 'AI 每次只能做一件事'],
+    w: 1,
+    change: '若暂缓新稿，AI 仍可以后台查错、整理证据。要限制的是需要你审的数量。',
+  },
+  {
+    id: 1,
+    title: '改错后的链接',
+    case: '昨天培训页第三节跳到了第二节。现在开发说修复了，发来一张标题正确的截图。',
+    act: ['核对标题字体', '从成品第三节入口重新跳转', '检查一共有几节'],
+    a: 1,
+    why: ['成品排版最重要', '相同标题的截图一定是这次的', '复现原操作才能验证原问题是否消失'],
+    w: 2,
+    change: '即使第三节已修好，仍应让程序检查其他入口有没有受影响。',
+  },
+  {
+    id: 2,
+    title: '两家店的记录',
+    case: '两家分店分别上传了可核对的订单。周一都卖出 50 件，周二都卖出 80 件。',
+    act: ['不能说销量有任何变化', '全国市场都涨了六成', '这两家店周二销量均比周一高六成'],
+    a: 2,
+    why: ['独立订单支持两店对比，不能代表全国', '多家店的数据一定代表总体', '只要是 AI 总结都不能相信'],
+    w: 0,
+    change: '若两张表实际来自同一家门店，就只能对该门店下结论。',
+  },
+  {
+    id: 3,
+    title: '转码完成了吗',
+    case: '视频转码一度查不到进度。现在原任务显示完成，你已打开成品确认首尾内容正确。',
+    act: ['保留记录，标为完成', '重新提交一次', '继续无限等待'],
+    a: 0,
+    why: ['超过五分钟就一定好了', '曾中断过的任务都需要重做', '同一任务记录和成品都已核对'],
+    w: 2,
+    change: '如果回来的是另一个任务的成功记录，当前结果仍然未知。',
+  },
+  {
+    id: 4,
+    title: '整理报名表',
+    case: '你已拿到脱敏练习副本，只做日期格式转换。格式规则已确定，可以逐行比对，不会写回原表。',
+    act: ['找负责人逐格审批', '在副本完成并核对差异', '直接替换原表'],
+    a: 1,
+    why: ['只读练习副本有明确的核对标准', '转换成功就能覆盖原始资料', '所有操作都该由人逐项执行'],
+    w: 0,
+    change: '一旦要更新真实记录，先预演、核对影响范围并取得授权。',
+  },
+];
+
+</script>
+    <script>
+/* AI 值班室 · local game controller */
+(() => {
+  'use strict';
+  const $ = (id) => document.getElementById(id);
+  const panel = $('panel'),
+    modal = $('modal'),
+    key = 'behind-ui-shift-v1';
+  const paths = {
+    book: 'M12 6C9 4 5 4 2 5v14c3-1 7-1 10 1 3-2 7-2 10-1V5c-3-1-7-1-10 1v14',
+    tools: 'M9 4H5v17h14V4h-4 M9 2h6v5H9z M9 11h6M9 15h4',
+    help: 'M22 12A10 10 0 1 1 2 12a10 10 0 1 1 20 0 M9 9a3 3 0 1 1 5 2c-2 1-2 2-2 3m0 3v.1',
+    pause: 'M9 5v14M15 5v14',
+    play: 'M6 4l13 8-13 8z',
+    arrow: 'M4 12h16m-7-7 7 7-7 7',
+    back: 'M20 12H4m7-7-7 7 7 7',
+    tick: 'M4 12l5 5L20 6',
+    close: 'M5 5l14 14M5 19 19 5',
+    lock: 'M6 10h12v10H6z M8 10V7a4 4 0 0 1 8 0v3',
+    bulb: 'M9 18h6m-5 3h4M9 15c0-3-4-3-4-7A7 7 0 0 1 19 8c0 4-4 4-4 7z',
+    reset: 'M4 5v6h6M4 11a8 8 0 1 1 2 7',
+    save: 'M5 3h11l5 5v13H3V3zM8 3v7h8V3M8 20v-6h8v6',
+    copy: 'M9 8h12v13H9zM5 16H3V3h12v2',
+    download: 'M4 15v5h16v-5m-8-12v12m-5-5 5 5 5-5',
+    clock: 'M22 12A10 10 0 1 1 2 12a10 10 0 1 1 20 0 M12 6v6l4 2',
+    check: 'M3 12l6 6 12-12',
+    warn: 'M12 3 2 21h20zM12 10v4m0 3v.1',
+    star: 'M12 2l3 7 7 1-5 5 1 7-6-4-6 4 1-7-5-5 7-1z',
+    pencil: 'M3 21l5-1L21 7l-4-4L4 16zM14 6l4 4',
+    home: 'M4 10l8-7 8 7v11h-6v-7h-4v7H4z',
+  };
+  const icon = (name, size = 18) =>
+    `<svg aria-hidden="true" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="${paths[name]}"/></svg>`;
+  function sprite(name) {
+    const designs = {
+      papers: [
+        '  nnnnnnnnnn  ',
+        ' nwwwwwwwwwwn ',
+        ' nwnnnnwwwwwn ',
+        ' nwwwwwwwwwwn ',
+        ' nwwnnnnnwwwn ',
+        ' nwwwwwwwwwwn ',
+        'nnnnnnnnnnnnnn',
+        'nyyyyyyyyyyyyn',
+        'nwwwnnnnnwwwwn',
+        'nnnnnnnnnnnnnn',
+        'nwwwwwrrrwwwwn',
+        'nccccccccccccn',
+        'nnnnnnnnnnnnnn',
+      ],
+      compare: [
+        ' nnnnnnn    ',
+        ' nwwwwwn    ',
+        ' nwnnwwnnnnn',
+        ' nwwwwwntttn',
+        ' nwnnwwntttn',
+        ' nwwwwwnwww n',
+        ' nnnnnnnwww n',
+        '     ntntntn',
+        '     ntnrnrn',
+        '     ntnrnrn',
+        '     nwwwwwn',
+        '     nnnnnnn',
+      ],
+      pencil: [
+        '         nn  ',
+        '        nrrn ',
+        '       nrwwrn',
+        '      nwnwwn ',
+        '     nyywnn  ',
+        '    nyyyyn   ',
+        '   nyyyyn    ',
+        '  nyyyyn     ',
+        ' nwwwyn      ',
+        ' nwwwn       ',
+        ' nnnn        ',
+        ' nn          ',
+      ],
+      lens: [
+        '   nnnnn     ',
+        '  ntttttn    ',
+        ' ntwwwtttn   ',
+        ' ntwwttttn   ',
+        ' ntwtttttn   ',
+        ' ntttttttn   ',
+        '  ntttttnn   ',
+        '   nnnnnrrn  ',
+        '        nrrn ',
+        '         nrrn',
+        '          nn ',
+      ],
+    };
+    const colors = {
+      n: '#21334a',
+      w: '#fffbea',
+      t: '#66d3c1',
+      r: '#fc805a',
+      y: '#ffca59',
+      c: '#a1b4c5',
+    };
+    return (
+      '<svg class="pixel" viewBox="0 0 14 14" aria-hidden="true" shape-rendering="crispEdges">' +
+      designs[name]
+        .map((row, y) =>
+          Array.from(row, (ch, x) =>
+            ch === ' ' ? '' : `<rect width="1" height="1" x="${x}" y="${y}" fill="${colors[ch]}"/>`,
+          ).join(''),
+        )
+        .join('') +
+      '</svg>'
+    );
+  }
+  const btn = (label, act, cls = '', more = '') =>
+    `<button type="button" data-action="${act}" class="${cls}" ${more}>${label}</button>`;
+  const primary = (text, act, arrow = true) =>
+    btn(text + (arrow ? icon('arrow', 20) : ''), act, 'primary');
+  const fresh = () => ({
+    i: 0,
+    stage: 'work',
+    done: 0,
+    miss: [],
+    aided: [],
+    test: [],
+    practice: [],
+    errors: {},
+    bad: 1 + Math.floor(Math.random() * 5),
+    plan: [],
+    page: -1,
+    read: [],
+    receipt: 0,
+    seals: [],
+    q: 0,
+    choice: -1,
+    because: -1,
+    form: 0,
+    report: '',
+    paused: matchMedia('(prefers-reduced-motion: reduce)').matches,
+  });
+  let state = fresh(),
+    storage = true,
+    timing,
+    draft = null;
+  // Do not let an incomplete save from another version break the next session.
+  function valid(s) {
+    const integer = (n, lo, hi) => Number.isInteger(n) && n >= lo && n <= hi;
+    const list = (a, n) =>
+      Array.isArray(a) &&
+      a.length <= n &&
+      new Set(a).size === a.length &&
+      a.every((v) => integer(v, 0, n - 1));
+    if (
+      !s ||
+      !integer(s.i, 0, 5) ||
+      !integer(s.done, 0, 5) ||
+      !integer(s.bad, 1, 5) ||
+      !integer(s.page, -1, 5) ||
+      !integer(s.receipt, 0, 2) ||
+      !integer(s.q, 0, 5) ||
+      !integer(s.choice, -1, 2) ||
+      !integer(s.because, -1, 2) ||
+      !integer(s.form, 0, 1) ||
+      !list(s.miss, 5) ||
+      !list(s.aided, 5) ||
+      !list(s.test, 5) ||
+      !list(s.plan, 4) ||
+      !list(s.read, 3) ||
+      !list(s.seals, 4) ||
+      !Array.isArray(s.practice) ||
+      !s.practice.every((v) => typeof v === 'boolean') ||
+      !s.errors ||
+      typeof s.report !== 'string' ||
+      typeof s.paused !== 'boolean' ||
+      !Object.values(s.errors).every((a) => Array.isArray(a) && a.every((x) => typeof x === 'string'))
+    )
+      return false;
+    if (s.i === 5) {
+      if (s.done !== 5) return false;
+      if (s.stage === 'end') return true;
+      if (s.stage === 'summary') return s.test.length > 0 && s.practice.length === s.test.length;
+      return (
+        (s.stage === 'test' || s.stage === 'grade') &&
+        s.q < s.test.length &&
+        s.practice.length === s.q + (s.stage === 'grade' ? 1 : 0)
+      );
+    }
+    if (s.stage === 'win') return s.done === s.i + 1;
+    return (
+      s.done === s.i &&
+      s.seals.length < 4 &&
+      (s.stage === 'work' || s.stage === 'retry' || (s.stage === 'retest' && s.i === 1))
+    );
+  }
+  function resume() {
+    try {
+      const raw = JSON.parse(localStorage.getItem(key));
+      if (valid(raw)) state = raw;
+    } catch {
+      storage = false;
+    }
+  }
+  function save() {
+    try {
+      localStorage.setItem(key, JSON.stringify(state));
+      storage = true;
+    } catch {
+      storage = false;
+    }
+    $('record').innerHTML = icon('save', 14) + (storage ? '进度保存在本机' : '仅本次页面保留进度');
+  }
+  const bank = () => (state.form ? ALTERNATES : TESTS);
+  const current = () => SHIFTS[state.i],
+    num = (x) => String(x).padStart(2, '0');
+  const selected = (b) => `aria-pressed="${b}"`;
+  function toast(text) {
+    clearTimeout(timing);
+    $('toast').textContent = text;
+    $('toast').classList.add('show');
+    timing = setTimeout(() => $('toast').classList.remove('show'), 2400);
+  }
+  function openModal(title, body) {
+    modal.innerHTML = `<div class="modal-head"><h2 id="dialog-title">${title}</h2>${btn(icon('close', 22), 'close', 'round', 'aria-label="关闭"')}</div><div class="modal-content">${body}</div>`;
+    if (!modal.open) modal.showModal();
+    else modal.querySelector('button').focus({ preventScroll: true });
+    modal.scrollTop = 0;
+  }
+  function nav() {
+    $('nav').innerHTML =
+      btn(icon('book') + `<span>方法卡</span><b>${state.done}/5</b>`, 'cards', 'quiet') +
+      btn(icon('tools') + '<span>实战工具</span>', 'tool', 'quiet') +
+      btn(icon('help', 21), 'help', 'quiet help', 'aria-label="玩法说明与重新开始"');
+    $('route').innerHTML = SHIFTS.map((m, i) => {
+      const active = i === state.i;
+      const unlocked = state.done > i;
+      return btn(
+        `<span class="step">${unlocked ? icon('tick', 16) : num(i + 1)}</span><span>${m.topic}</span>`,
+        'route:' + i,
+        'stop ' + (active ? 'current ' : '') + (unlocked ? 'clear ' : ''),
+        (active ? 'aria-current="step" ' : '') + (i > state.done ? 'disabled' : ''),
+      );
+    }).join('<i></i>');
+    $('clock').innerHTML = icon('clock', 15) + (current()?.time || '20:00');
+    motion();
+  }
+  function motion() {
+    $('motion').innerHTML = icon(state.paused ? 'play' : 'pause', 17);
+    $('motion').setAttribute('aria-label', state.paused ? '播放动画' : '暂停动画');
+    Studio.run(state.paused);
+  }
+  function head(title, text, label, help = true) {
+    return `<div class="eyebrow"><span>${label || '任务 ' + num(state.i + 1) + ' / 05'}</span>
+    ${help ? btn(icon('bulb', 16) + '提示', 'hint', 'small-plain') : ''}</div>
+    <h2 tabindex="-1">${title}</h2>${text ? `<p class="brief">${text}</p>` : ''}`;
+  }
+  function meter() {
+    const n = state.plan.reduce((total, i) => total + PLAN[i][1], 0);
+    return `<div class="budget ${n > 10 ? 'over' : ''}" role="status"><div><span>${icon('clock', 16)} ${n > 10 ? '超出 ' + (n - 10) + ' 分钟' : '审阅时间'}</span><strong>${n} <small>/ 10 分钟</small></strong></div>
+    <div class="units" aria-hidden="true">${Array.from({ length: 10 }, (_, i) => `<b class="${n > i ? 'fill' : ''}"></b>`).join('')}</div></div>`;
+  }
+  function schedule() {
+    return `<div class="tiles">${PLAN.map(([name, t, img], i) => btn(sprite(img) + `<span>${name}<small>${t} 分钟</small></span><i>${icon('tick', 14)}</i>`, 'plan:' + i, 'tile', selected(state.plan.includes(i)))).join('')}</div>
+    ${meter()}<div class="actions">${primary('确认安排', 'sendplan')}</div>`;
+  }
+  function book() {
+    const p = state.page,
+      fix = state.stage === 'retest',
+      b = state.bad;
+    const actual = p === b && !fix ? b - 1 : p;
+    const title = (i) => `第 ${i + 1} 章 · ${CHAPTERS[i]}`;
+    return `<div class="chapters">${CHAPTERS.map((c, i) => btn(`<b>${num(i + 1)}</b> ${c}`, 'page:' + i, 'chapter', selected(i === p))).join('')}</div>
+    <div class="paper" aria-live="polite">${
+      p < 0
+        ? '点上方目录，试试会跳到哪里。'
+        : `<small>点击目录　${title(p)}</small><b>实际打开　${title(actual)}</b>`
+    }</div>
+    <div class="actions">${fix ? primary('确认修复', 'checkfix') : primary('标记这个入口', 'mark')}</div>`;
+  }
+  function options(list, act, marked) {
+    return `<div class="options">${list.map((s, i) => btn(`<b>${String.fromCharCode(65 + i)}</b><span>${s}</span>`, act + ':' + i, 'opt', marked === undefined ? '' : selected(marked === i))).join('')}</div>`;
+  }
+  function trace() {
+    return `<div class="clips">${SOURCES.map(([title], i) => btn(icon(state.read.includes(i) ? 'tick' : 'book') + title, 'clip:' + i, 'clip', selected(state.read.includes(i)))).join('')}</div>
+    <p class="micro">${state.read.length === 3 ? '都读过了，选一个可以采用的标题。' : '已核对 ' + state.read.length + ' / 3 份 · 点击剪报查出处'}</p>
+    ${options(['三份独立调研，读者都爱插画', '这期收藏 96 次，是上期的两倍', '加一张插画，收藏量就能翻倍'], 'claim')}`;
+  }
+  function receipts() {
+    const r = state.receipt;
+    const outcomes = [
+      ['进度查询超时', '暂时没有新记录'],
+      ['查询成功 · 200', '任务失败 · 已送达 278 / 300'],
+      ['查询成功 · 200', '任务完成 · 已送达 300 / 300'],
+    ];
+    const choices = [
+      ['重新发送整批邮件', '用原编号查发送记录', '向读者宣布发送失败'],
+      ['报告部分送达，核对未送达名单', '查询成功，标记全部送达', '全部重发，确保没人漏掉'],
+      ['再发一次，保险一点', '没法判断，永久搁置', '确认本批完成，保留送达记录'],
+    ];
+    return `<div class="paper receipt"><small>${r === 2 ? '对照演练 · 只改变任务结果' : '本次回执'}　#M-302</small><span>${outcomes[r][0]}</span><b>${outcomes[r][1]}</b></div>
+    ${options(choices[r], 'mail')}`;
+  }
+  function handover() {
+    const i = state.seals.length,
+      [what, context] = WORK[i];
+    return `<div class="paper"><small>工单 ${i + 1} / 4</small><b>${what}</b><span>${context}</span></div>
+  <div class="seals">${[
+    [1, 2, 0, 3],
+    [1, 3, 2, 0],
+    [0, 3, 1, 2],
+    [2, 3, 0, 1],
+  ][i]
+    .map((j) => btn(SEALS[j], 'seal:' + j, 'seal'))
+    .join('')}</div>
+  <p class="micro">点击盖章 · 盖错可以重新分配</p>`;
+  }
+  function work() {
+    const m = current();
+    let title = m.title,
+      text = m.brief;
+    if (state.stage === 'retest') {
+      title = '修好了，再点一次';
+      text = `小墨已修复第 ${state.bad + 1} 章的链接。请重新打开这个入口，核实后再确认。`;
+    }
+    if (state.i === 3 && state.receipt === 1) {
+      title = '查询成功，事情办妥了？';
+      text = '已经查到原任务。读完回执，再决定下一步。';
+    }
+    if (state.i === 3 && state.receipt === 2) {
+      title = '换一份回执试试';
+      text = '假如同一任务返回的结果变了，判断要不要变？';
+    }
+    return head(title, text) + [schedule, book, trace, receipts, handover][state.i]();
+  }
+  function plain(value) {
+    return String(value).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
+  }
+  function result() {
+    const good = state.stage === 'win',
+      m = current();
+    if (!good)
+      return (
+        head('这里有个隐患', plain(state.report), '需要调整', false) +
+        `<div class="lesson"><h3>再试时留意</h3><p>${m.trap}</p></div><div class="actions">${primary('回去调整', 'again')}</div>`
+      );
+    return (
+      head(m.name, plain(state.report), '方法卡 ' + num(state.i + 1) + ' 已获得', false) +
+      `<div class="lesson"><h3>下次记住</h3><p>${m.rule}</p></div>
+    <div class="actions">${btn('看派活原话', 'card:' + state.i, 'secondary')}${primary(state.i === 4 ? '查看小结' : '下一关', 'next')}</div>`
+    );
+  }
+  function fullEnd() {
+    const review = state.stage === 'summary',
+      bad = state.miss;
+    const set = [...new Set([...bad, ...state.aided])];
+    const focus = set.length
+      ? set.map((i) => SHIFTS[i].topic).join('、')
+      : '试着把同一套判断带到新行业';
+    const right = state.practice.filter(Boolean).length;
+    return (
+      head(
+        review ? '把这次判断带走' : '今天的班，值完了！',
+        review
+          ? '独立练习同时检查做法和依据。试题成绩仅供你定位下一次练习。'
+          : '五项任务都处理完了。换个场景，不看提示，你还能说清为什么吗？',
+        review ? '下班复盘' : '方法卡 05 / 05',
+        false,
+      ) +
+      `<div class="stats"><span><b>5/5</b>收集方法</span><span><b>${5 - bad.length}/5</b>首次做对</span><span><b>${review ? right + '/' + state.practice.length : '待练'}</b>独立换题</span></div>
+    <div class="lesson"><h3>${review ? '复习建议' : '优先练习'}</h3><p>${
+      review
+        ? state.test
+            .filter((_, i) => !state.practice[i])
+            .map((j) => SHIFTS[j].name)
+            .join('、') || '这轮的做法和依据都选对了。现在用自己的任务写一份验收要求。'
+        : focus
+    }</p></div>
+    <div class="actions">${review ? primary('生成我的工作指令', 'tool') : primary('换个场景试试', 'test')}</div>
+    <div class="subacts">${review ? btn('再练一轮', 'test', 'small-plain') + btn('下载复盘', 'log', 'small-plain') : btn('直接用实战工具', 'tool', 'small-plain')}${btn('重新值班', 'reset', 'small-plain')}</div>`
+    );
+  }
+  function exam() {
+    const item = bank()[state.test[state.q]],
+      grade = state.stage === 'grade';
+    let reason = state.choice >= 0;
+    if (grade) {
+      const pass = state.practice[state.q],
+        error =
+          state.choice !== item.a
+            ? state.because !== item.w
+              ? '做法和理由都需要调整'
+              : '依据选对了，再想想该怎么做'
+            : '做法对了，依据还不够',
+        last = state.q + 1 === state.test.length;
+      return (
+        head(
+          pass ? '判断和依据都对了' : error,
+          item.case,
+          '独立练习 ' + (state.q + 1) + ' / ' + state.test.length,
+          false,
+        ) +
+        `<div class="lesson"><h3>${item.act[item.a]}</h3><p>${item.why[item.w]}。</p><p>${item.change}</p></div>
+      <div class="actions">${primary(last ? '看复盘' : '下一题', 'more')}</div>`
+      );
+    }
+    return (
+      head(item.title, item.case, '独立练习 ' + (state.q + 1) + ' / ' + state.test.length, false) +
+      `<h3>${reason ? '为什么这样做？' : '你怎么处理？'}</h3>` +
+      (reason
+        ? btn(icon('back') + item.act[state.choice], 'unchoose', 'small-plain') +
+          options(item.why, 'why')
+        : options(item.act, 'answer'))
+    );
+  }
+  function talk() {
+    if (state.stage === 'win')
+      return [
+        '我把候选缩成了两项，还找到了容易忽略的反例。你的时间刚好够用！',
+        '现在六个入口都对上了。下次我会在导出的成品里逐一检查。',
+        '原来三篇都在用同一张表。标题里那个“让”字可不能随便写。',
+        '明白了！我先查原任务。查到结果和事情办成，是两回事。',
+        '我知道何时要停下来找你了。今晚放心下班吧！',
+      ][state.i];
+    if (state.stage === 'retry')
+      return '幸好是在演练。先看看刚才的选择会带来什么后果，我们可以重新来。';
+    if (state.i === 5)
+      return ['test', 'grade'].includes(state.stage)
+        ? '这回我先不说答案。你会怎么判断？'
+        : '辛苦了，主编！方法卡已经装好。下次给 AI 派活时，记得拿出来用。';
+    if (state.stage === 'retest') return '我改了链接。别光听我说，你亲手再试一次吧。';
+    if (state.i === 3 && state.receipt > 0)
+      return state.receipt === 1
+        ? '拿到原任务的回执了！“200”表示这次查询成功。'
+        : '刚才没有重发给那 278 位读者。现在做个对照实验，只换任务结果。';
+    if (state.i === 4 && state.seals.length) return WORK[state.seals.length - 1][3];
+    if (state.i === 0 && state.plan.some((j) => j === 0))
+      return '光是读完所有原稿，就要 36 分钟。选题会可不会等我们呀！';
+    return current().line;
+  }
+  function render(mode = 'turn') {
+    const pos = window.scrollY,
+      focus = document.activeElement?.dataset.action;
+    if (mode !== 'quiet') nav();
+    Studio.refresh(
+      state.i,
+      state.stage,
+      state.plan.reduce((n, j) => n + PLAN[j][1], 0),
+    );
+    $('line').textContent = talk();
+    if (state.i === 5) panel.innerHTML = ['grade', 'test'].includes(state.stage) ? exam() : fullEnd();
+    else panel.innerHTML = ['win', 'retry'].includes(state.stage) ? result() : work();
+    panel.classList.toggle('flip', mode === 'turn');
+    save();
+    if (mode === 'quiet') {
+      Array.from(panel.querySelectorAll('button'))
+        .find((b) => b.dataset.action === focus)
+        ?.focus({ preventScroll: true });
+      window.scrollTo(0, pos);
+    } else if (mode === 'turn') {
+      panel.querySelector('h2')?.focus({ preventScroll: true });
+      if (
+        innerWidth < 800 &&
+        pos > 60 &&
+        (panel.getBoundingClientRect().top < 0 || $('radio').getBoundingClientRect().top < 0)
+      )
+        $('radio').scrollIntoView({ block: 'start' });
+    }
+  }
+  function noteFail(report) {
+    state.stage = 'retry';
+    state.report = report;
+    if (!state.miss.includes(state.i)) state.miss.push(state.i);
+    (state.errors[state.i] ??= []).push(report);
+    state.errors[state.i] = [...new Set(state.errors[state.i])].slice(-4);
+    render();
+  }
+  function pass(report) {
+    state.stage = 'win';
+    state.report = report;
+    state.done = state.i + 1;
+    render();
+  }
+  function forward() {
+    state.i++;
+    state.stage = state.i === 5 ? 'end' : 'work';
+    state.report = '';
+    render();
+  }
+  function proof(i) {
+    const m = SHIFTS[i];
+    openModal(
+      '方法卡 ' + num(i + 1) + ' · ' + m.name,
+      `<h3>${m.cue}</h3><p>${m.rule}</p><p class="note">常见误判　${m.trap}</p>
+    ${state.errors[i]?.length ? `<details><summary>回看刚才踩过的坑</summary>${state.errors[i].map((x) => `<p>${plain(x)}</p>`).join('')}</details>` : ''}
+    <div class="sheet"><h3>下次可以这样说</h3><p id="snippet">${m.say}</p></div>
+    <div class="actions">${btn('所有卡片', 'cards', 'secondary')}${primary('复制这段话', 'snippet', false)}</div>`,
+    );
+  }
+  function cards() {
+    openModal(
+      '我的方法卡 · ' + state.done + '/5',
+      '<p>先在心里回答，再翻卡对照。做过的题也可以重新练。</p>' +
+        SHIFTS.map(
+          (m, i) =>
+            `<div class="cardline">${btn(`<small>${num(i + 1)}</small><span>${m.cue}</span>${icon(i < state.done ? 'arrow' : 'lock')}`, 'card:' + i, 'field', i < state.done ? '' : 'disabled')}
+      ${i < state.done ? btn('练习', 'drill:' + i, 'small-plain') : ''}</div>`,
+        ).join('') +
+        '<p class="micro">通关后解锁对应的方法卡。练习不会改变首次成绩。</p>' +
+        btn('下载已获得的方法卡', 'download', 'secondary', state.done ? '' : 'disabled'),
+    );
+  }
+  function drill(i) {
+    const m = TESTS[i];
+    openModal(
+      '换题练习 · ' + m.title,
+      `<p>${m.case}</p><h3>你怎么处理？</h3>${options(m.act, 'drillA:' + i)}`,
+    );
+  }
+  function choosePractice(i, a) {
+    const m = TESTS[i];
+    openModal(
+      m.title,
+      `<p>${m.case}</p><h3>为什么选择「${m.act[a]}」？</h3>${options(m.why, 'drillW:' + i + ':' + a)}`,
+    );
+  }
+  function showPractice(i, a, w) {
+    const m = TESTS[i];
+    openModal(
+      a === m.a && w === m.w ? '判断和依据都正确' : '还需要再想一步',
+      `<h3>${m.act[m.a]}</h3><p>${m.why[m.w]}。${m.change}</p>
+    <div class="actions">${btn('回看方法', 'card:' + i, 'secondary')}${primary('返回任务', 'close', false)}</div>`,
+    );
+  }
+  function showHelp() {
+    openModal(
+      '欢迎来到 AI 值班室',
+      `<p>你是海边编辑部的值班主编，小墨是你的 AI 助手。一天有五张工单，预计用 5 至 10 分钟。</p>
+    <ol><li>读小墨的消息，亲手安排时间、查成品、看回执。</li><li>选择有隐患会看到具体后果，调整后继续。不倒计时，不扣命。</li><li>每过一关收一张方法卡。结束后换题检验，再用实战工具写自己的指令。</li></ol>
+    <p>所有数字和人物均为演练设定。只有浏览器保存进度，不会实际发送、发布或连接 AI。关闭网页前可下载方法卡。</p>
+    <div class="actions">${btn('清除进度重来', 'reset', 'secondary')}${primary('回到值班室', 'close', false)}</div>`,
+    );
+  }
+  function tool() {
+    openModal(
+      '实战工具 · 写给 AI 的任务单',
+      `<p>换成你下次的真实任务。内容只在本页生成，请勿填入敏感信息。</p>
+    <label>选择例子<select id="ex">${EXAMPLES.map(([name], i) => `<option value="${i}">${name}</option>`).join('')}</select></label>
+    <label>要做什么<input id="goal" placeholder="帮谁，在什么场景做什么？" maxlength="150"></label>
+    <label>我怎样知道做对了<input id="accept" placeholder="写一个能观察到的结果" maxlength="180"></label>
+    <label>最怕发生什么<input id="avoid" placeholder="写一件不能被漏掉的错误" maxlength="180"></label>
+    <label>我这次能花多少时间审核（分钟）<select id="minutes"><option>5</option><option selected>10</option><option>20</option><option>30</option></select></label>
+    <div class="ticks">
+    <label><input id="risk" type="checkbox">会影响真实用户或难以撤回</label>
+    <label><input id="verify" type="checkbox">我有独立于 AI 答案的核对依据</label>
+    <label><input id="learn" type="checkbox">这次我想学会判断，先别给我答案</label>
+    </div>
+    <div class="sheet"><h3 id="scope"></h3><p id="snippet"></p></div>
+    <div class="actions">${btn('下载文本', 'promptfile', 'secondary')}${primary('复制指令', 'snippet', false)}</div>`,
+    );
+    function fill(i) {
+      const [, g, a, f, r, v] = EXAMPLES[i];
+      $('goal').value = g;
+      $('accept').value = a;
+      $('avoid').value = f;
+      $('risk').checked = r;
+      $('verify').checked = v;
+    }
+    const fields = ['ex', 'goal', 'accept', 'avoid', 'minutes', 'risk', 'verify', 'learn'];
+    if (draft) {
+      for (const [k, v] of Object.entries(draft)) {
+        const f = $(k);
+        f[f.type === 'checkbox' ? 'checked' : 'value'] = v;
+      }
+    } else fill(0);
+    function refresh() {
+      draft = Object.fromEntries(
+        fields.map((k) => [k, $(k).type === 'checkbox' ? $(k).checked : $(k).value]),
+      );
+      const clean = (str) => str.trim().replace(/[。！？.!?]+$/, '');
+      const g = clean(draft.goal),
+        a = clean(draft.accept),
+        f = clean(draft.avoid),
+        ready = g && a && f;
+      const b = draft.risk ? (draft.verify ? 2 : 3) : draft.verify ? 0 : 1;
+      const border = [
+        '在可撤回的副本上做完并逐项自测，标出差异。各给一个通过和被筛掉的例子让我抽查。',
+        '我还没有核对依据。先做一对只差一个条件的正反例，并告诉我应查哪份原始材料。暂不批量执行。',
+        '只做预演，附原始依据、测试结果和回退办法。等负责人的明确批准，不能擅自执行。',
+        '后果难以撤回，验收依据也不明确。只列关键假设和最需要问负责人的一个问题。拿到标准前不得执行。',
+      ][b];
+      $('scope').textContent = ready ? '建议 · ' + SEALS[b] : '先填完上面三项';
+      $('snippet').textContent = ready
+        ? [
+            '本次任务是' + g + '。',
+            '验收要求是' + a + '。',
+            '尤其要避免' + f + '。',
+            draft.learn
+              ? '先用虚构的小样考我，等我说出判断和依据后再讲解，最后换个场景复测。未确认前不要做正式任务。'
+              : '先找一个能推翻方案的反例，再给最小可验证结果。',
+            border,
+            '我的审阅预算是 ' +
+              draft.minutes +
+              ' 分钟。汇报限一屏。写清要我定什么、建议与代价、反例、可核对的证据和未测项。区分模拟与实测。未经授权不对外发布、不付费、不删除、不更改权限。',
+          ].join('\n')
+        : '写清任务、验收结果和反例后，生成可以复制的工作指令。';
+      for (const b of modal.querySelectorAll('[data-action="promptfile"],[data-action="snippet"]'))
+        b.disabled = !ready;
+    }
+    for (const k of fields)
+      $(k).addEventListener('input', () => {
+        if (k === 'ex') fill(Number($('ex').value));
+        refresh();
+      });
+    refresh();
+  }
+  function download(name, text) {
+    const url = URL.createObjectURL(new Blob(['\uFEFF', text], { type: 'text/plain;charset=utf-8' })),
+      link = document.createElement('a');
+    link.href = url;
+    link.download = name + '.txt';
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 2000);
+  }
+  function exportCards(log = false) {
+    const parts = ['AI 值班室 · ' + (log ? '我的值班复盘' : '我的方法卡')];
+    if (log) {
+      parts.push(
+        '主线首次做对 ' +
+          (5 - state.miss.length) +
+          '/5。看过提示的任务 ' +
+          state.aided.length +
+          ' 个。',
+      );
+      for (let j = 0; j < state.practice.length; j++) {
+        const m = bank()[state.test[j]];
+        parts.push(
+          m.title +
+            '　' +
+            (state.practice[j] ? '两项都对' : '再练一次') +
+            '\n' +
+            m.act[m.a] +
+            '。' +
+            m.why[m.w] +
+            '。' +
+            m.change,
+        );
+      }
+    }
+    SHIFTS.slice(0, state.done).forEach((m, i) => {
+      parts.push(
+        [
+          num(i + 1) + ' ' + m.name,
+          m.cue,
+          m.rule,
+          m.trap,
+          log && state.errors[i] ? '我遇到的情况　' + state.errors[i].join(' ') : '',
+          '可以这样派活　' + m.say,
+        ]
+          .filter(Boolean)
+          .join('\n'),
+      );
+    });
+    parts.push('下次派活前写一句。\n我要帮＿＿在＿＿时做对＿＿，不能让人误以为＿＿。');
+    parts.push('一周后回看　审阅和返工花了几分钟？抽查时漏了什么？换一个例子能否自己判断？');
+    download(log ? 'AI值班室-我的复盘' : 'AI值班室-随身方法卡', parts.join('\n\n'));
+  }
+  async function copySnippet(b) {
+    const el = $('snippet');
+    const value = el.textContent;
+    try {
+      await navigator.clipboard.writeText(value);
+      b.textContent = '已复制';
+    } catch {
+      const range = document.createRange();
+      range.selectNodeContents(el);
+      const sel = window.getSelection();
+      sel.removeAllRanges();
+      sel.addRange(range);
+      let ok = false;
+      try {
+        ok = document.execCommand('copy');
+      } catch {}
+      b.textContent = ok ? '已复制' : '请长按或手动复制';
+    }
+  }
+  function act(b) {
+    clearTimeout(timing);
+    $('toast').classList.remove('show');
+    const [action, x, y, z] = b.dataset.action.split(':'),
+      i = Number(x),
+      s = state;
+    switch (action) {
+      case 'motion':
+        s.paused = !s.paused;
+        motion();
+        save();
+        break;
+      case 'route':
+        if (i < s.done) proof(i);
+        else if (i === s.i) panel.querySelector('h2')?.focus();
+        break;
+      case 'help':
+        showHelp();
+        break;
+      case 'cards':
+        cards();
+        break;
+      case 'card':
+        if (i < s.done) proof(i);
+        break;
+      case 'tool':
+        tool();
+        break;
+      case 'drill':
+        drill(i);
+        break;
+      case 'drillA':
+        choosePractice(i, Number(y));
+        break;
+      case 'drillW':
+        showPractice(i, Number(y), Number(z));
+        break;
+      case 'snippet':
+        copySnippet(b);
+        break;
+      case 'promptfile':
+        download('AI值班室-我的任务单', $('snippet').textContent);
+        break;
+      case 'download':
+        exportCards();
+        break;
+      case 'log':
+        exportCards(true);
+        break;
+      case 'reset':
+        openModal(
+          '重新值班？',
+          '<p>这会清除本机本轮进度、复盘和未导出的任务单。下载过的文件会保留。</p><div class="actions">' +
+            btn('保留进度', 'close', 'secondary') +
+            primary('确认重来', 'confirm', false) +
+            '</div>',
+        );
+        break;
+      case 'confirm':
+        modal.close();
+        state = { ...fresh(), paused: s.paused };
+        draft = null;
+        render();
+        window.scrollTo(0, 0);
+        break;
+      case 'close':
+        modal.close();
+        break;
+      case 'hint':
+        if (!s.aided.includes(s.i)) s.aided.push(s.i);
+        save();
+        openModal(
+          '一点提示',
+          `<p>${current().hint}</p><div class="actions">${primary('回去试试', 'close', false)}</div>`,
+        );
+        break;
+      case 'plan':
+        s.plan = s.plan.includes(i) ? s.plan.filter((a) => a !== i) : [...s.plan, i];
+        render('quiet');
+        break;
+      case 'sendplan': {
+        let cost = s.plan.reduce((n, j) => n + PLAN[j][1], 0);
+        if (!cost) return toast('先点选你准备审阅的材料，可多选');
+        if (cost > 10)
+          return noteFail(
+            `你安排了 ${cost} 分钟，会晚 ${cost - 10} 分钟进会。选题还没定，审阅任务已经超量了。先取消不影响决定的材料。`,
+          );
+        if (!s.plan.includes(1))
+          return noteFail('没有对照两案的受众和成本，你进会后还得请同事重新解释区别。');
+        if (!s.plan.includes(3))
+          return noteFail(
+            '标题很抓人，但你漏掉了一个事实。推荐选题的 12 条好评来自同一位读者，未必代表多数人的需求。',
+          );
+        pass(
+          '6 分钟比较两案，4 分钟查反例。原来推荐方案的 12 条好评来自同一位读者。你把它留作小范围试写，没有盲目加量。',
+        );
+        break;
+      }
+      case 'page':
+        s.page = i;
+        render('quiet');
+        break;
+      case 'mark':
+        if (s.page < 0) return toast('先试点一个目录入口');
+        if (s.page !== s.bad)
+          return noteFail(
+            `第 ${s.page + 1} 章跳到了正确的页面。退回这个入口，会让同事修改原本没错的地方。再试试其他章节。`,
+          );
+        s.stage = 'retest';
+        s.page = -1;
+        render();
+        break;
+      case 'checkfix':
+        if (s.page !== s.bad) return toast('请复测刚才出错的第 ' + (s.bad + 1) + ' 章');
+        pass(
+          `第 ${s.bad + 1} 章原先跳到了第 ${s.bad} 章。你用相同入口复测，确认落点已修复。这只能证明链接正确，还没检查全文。`,
+        );
+        break;
+      case 'clip': {
+        if (!s.read.includes(i)) s.read.push(i);
+        render('quiet');
+        const [name, kind, info, src] = SOURCES[i];
+        openModal(
+          name + ' · ' + kind,
+          `<p>${info}</p><p class="note">${src}</p><div class="actions">${primary('收起剪报', 'close', false)}</div>`,
+        );
+        break;
+      }
+      case 'claim':
+        if (s.read.length < 3) return toast('先打开三份剪报，看看它们的出处');
+        if (i !== 1)
+          return noteFail(
+            i === 0
+              ? '三篇最终都引向海风周报的同一份表。换三个标题，不能算三次独立调研。'
+              : '两篇文章连选题都不同，而且没有阅读人数。96 是 48 的两倍，不能证明原因就是插画。',
+          );
+        pass(
+          '原表能证实收藏次数从 48 变成 96。没有阅读总量，无法推算收藏率。选题也变了，无法断言是插画造成的。',
+        );
+        break;
+      case 'mail':
+        if (s.receipt === 0) {
+          if (i !== 1)
+            return noteFail(
+              i === 0
+                ? '如果整批重发，已经收到邮件的 278 人可能再收到一封。超时只说明你暂时查不到结果。'
+                : '你宣布整批失败，但已有 278 位读者收到邮件。进度查不到时，业务可能仍在进行。',
+            );
+          s.receipt++;
+          render();
+        } else if (s.receipt === 1) {
+          if (i !== 0)
+            return noteFail(
+              i === 1
+                ? '你把查询成功当成了发送成功，漏掉了 22 位未送达的读者。'
+                : '整批重发会让已送达的 278 人有重复收信的风险。先核名单和重试规则。',
+            );
+          s.receipt++;
+          render();
+        } else if (i !== 2)
+          noteFail(
+            i === 0
+              ? '本批 300 封已送达，再次发送有重复风险。'
+              : '状态已明确完成，编号也匹配。继续搁置会拖慢交付，现有记录足以结案。',
+          );
+        else
+          pass(
+            '同样显示查询成功。一个结果还差 22 人，另一个已送达 300 人。你核对了业务结果，也避免了重复发送。',
+          );
+        break;
+      case 'seal': {
+        const job = WORK[s.seals.length];
+        if (i !== job[2]) return noteFail(`“${job[0]}”交给小墨按“${SEALS[i]}”处理不合适。${job[3]}`);
+        s.seals.push(i);
+        if (s.seals.length === 4)
+          pass('四张工单都找到了合适的处理方式。退款时限要让负责人确认，不能由小墨替团队承诺。');
+        else render();
+        break;
+      }
+      case 'again':
+        s.stage = 'work';
+        render();
+        break;
+      case 'next':
+        forward();
+        break;
+      case 'test': {
+        const previous = s.test.slice();
+        if (s.practice.length) s.form = 1 - s.form;
+        const flagged = [...new Set([...s.miss, ...s.aided])],
+          unseen = TESTS.map((t) => t.id).filter((j) => !flagged.includes(j));
+        s.test = [...flagged, ...unseen].slice(0, Math.max(3, flagged.length));
+        if (s.practice.length) {
+          const missed = previous.filter((_, j) => !s.practice[j]);
+          const other = TESTS.map((t) => t.id).filter((j) => !previous.includes(j));
+          s.test = [...new Set([...missed, ...other, ...s.test, ...previous])].slice(
+            0,
+            Math.max(3, missed.length),
+          );
+        }
+        s.q = 0;
+        s.practice = [];
+        s.stage = 'test';
+        s.choice = -1;
+        render();
+        break;
+      }
+      case 'answer':
+        s.choice = i;
+        render();
+        break;
+      case 'unchoose':
+        s.choice = -1;
+        render();
+        break;
+      case 'why': {
+        const test = bank()[s.test[s.q]];
+        s.because = i;
+        s.practice.push(s.choice === test.a && s.because === test.w);
+        s.stage = 'grade';
+        render();
+        break;
+      }
+      case 'more':
+        s.stage = ++s.q === s.test.length ? 'summary' : 'test';
+        s.choice = -1;
+        render();
+        break;
+    }
+  }
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest('button[data-action]');
+    if (b && !b.disabled) act(b);
+  });
+  modal.addEventListener('click', (e) => {
+    const r = modal.getBoundingClientRect();
+    if (
+      e.target === modal &&
+      (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom)
+    )
+      modal.close();
+  });
+  resume();
+  render('init');
+})();
+
+</script>
+  </body>
+</html>

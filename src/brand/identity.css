@@ -1,0 +1,71 @@
+/* Ink turns a page. One-color outline lettering is shared across platforms. */
+.brand .ipContainer,.ipTap .ipContainer{display:block;flex:none;width:1em;height:1em}
+[data-ed=C] button.brand,.ipTap{font-size:40px;color:#332331;letter-spacing:0;line-height:1;display:inline-flex;gap:.19em;align-items:center;cursor:pointer;border:0;padding:0;background:transparent;min-height:44px}
+[data-ed=C][data-theme=dark] button.brand{color:#fff6e1}
+[data-ed=C] button.brand{color:var(--ink,#332331)}
+.brand .inkWord>g,.ipTap .inkWord>g{stroke:currentColor}
+[data-ed=C][data-theme=dark] .brand .inkHead>path{fill:#ff6e45}
+[data-ed=C][data-theme=dark] .brand .leaf{fill:#ffe1ae}
+[data-ed=C] .brand svg.inkBook,.ipTap svg.inkBook,[data-ed=C] .brand svg.inkWord,.ipTap svg.inkWord{transform:none;transition:none;display:block;color:inherit;width:1em;height:1em;flex:none;overflow:visible}
+[data-ed=C] .brand svg.inkWord,.ipTap svg.inkWord{width:2.6543em;height:.635em;position:relative;top:.016em}
+.inkHead,.inkWide,.leaf{transform-box:fill-box;transform-origin:center bottom}
+.inkWide{transform-origin:center center}
+button.brand .inkDots,button.ipTap .inkDots{pointer-events:none}
+.ipStage{position:relative;isolation:isolate;aspect-ratio:624/730;width:100%;display:block;line-height:0}
+.ipStage .ink-toy{position:absolute;display:block;width:100%;height:100%;padding:0;background:none;border:0;outline-offset:2px;border-radius:12%;inset:0;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.ipStage .ink-toy:active:not(:disabled){scale:1;transform:none}
+.ipStage canvas,.ipStage .ipVolume{width:100%;height:auto;position:absolute;top:0;left:0;pointer-events:none}
+.ipStage .ipFallback{position:absolute;inset:15% 13% 0;display:grid;place-items:center;visibility:hidden}
+.ipStage .ipFallback svg{width:100%;height:auto}
+.ipStage:not([data-ready=true]) :is(.ipVolume,canvas){visibility:hidden}
+.ipStage[data-ready=fallback] .ipFallback{visibility:visible}
+.emptyDeck .ipStage{width:206px;margin:-52px auto 2px}
+.ipInApp{padding:16px 0 42px}
+.ipSpread,.ipSpread *{box-sizing:border-box}
+.ipSpread{--ipPaper:#fffaf1;--ipInk:#332331;color:var(--ipInk);display:grid;grid-template-columns:1.05fr 1fr;gap:18px;font-family:-apple-system,'PingFang SC','Microsoft YaHei',sans-serif}
+.ipSpread .ipTap{font-size:clamp(42px,7.9vw,105px)}
+.ipSpread :is(.ipPlayer,.ipSamples,.ipSignature,.ipNight){border-radius:24px;overflow:hidden;box-shadow:0 1px 3px #443a2b0b,0 0 0 1px #37291612}
+.ipPlayer{position:relative;display:grid;align-content:center;background:radial-gradient(ellipse at 50% 51%,#fffcf2 21%,#f6eee0 95%);padding:0 0 97px}
+.ipPlayer .ipStage{width:min(88%,45vw,500px);justify-self:center;margin-top:-3%;align-self:end}
+.ipCaption{position:absolute;bottom:6%;text-align:center;width:100%;display:grid;gap:7px;padding:0 10px}
+.ipCaption strong{font-size:22px;letter-spacing:.03em;color:var(--ipInk)}
+.ipCaption span{font-size:14px;color:#655c56}
+.ipTouch{display:none}
+.ipSpec{display:grid;grid-template-rows:1.2fr .88fr .74fr;gap:18px;min-width:0}
+.ipSpread .ipSignature{overflow:visible}
+.ipSignature,.ipSamples,.ipNight{display:flex;align-items:center;justify-content:center;background:#fffdf8}
+.ipSamples{background:var(--ipPaper);justify-content:space-evenly;align-items:stretch}
+.ipSamples span{display:grid;justify-items:center;align-content:center;align-items:center;grid-template-rows:min(6vw,77px) 26px;width:33%;gap:4px}
+.ipSamples span svg{width:min(6vw,77px);height:auto}
+.ipSamples span:last-child svg{width:16px;height:16px}
+.ipSamples small{font-size:13px;letter-spacing:.05em;color:#514952;font-weight:600}
+.ipNight{background:#221a22}
+.ipNight svg{width:51%;height:auto}
+.ipSpread button:focus-visible{outline:3px solid #ac361f;outline-offset:3px;border-radius:16px}
+@media(pointer:coarse){.ipTouch{display:block}.ipHint{display:none}.ipPlayer .ink-toy{touch-action:none}}
+@media(max-width:1060px){[data-ed=C] button.brand{font-size:36px}}
+@media(max-width:850px){[data-ed=C] button.brand{font-size:33px}.ipSpread,.ipSpec{gap:12px}}
+@media(max-width:720px){
+ .ipSpread{display:flex;flex-direction:column}
+ .ipSpread .ipPlayer{padding-bottom:85px}
+ .ipSpread .ipStage{width:min(84%,330px)}
+ .ipSpread .ipCaption{bottom:5%}
+ .ipCaption strong{font-size:19px}
+ .ipCaption span{font-size:13px}
+ .ipSignature{min-height:136px}
+ .ipSpread .ipTap{font-size:min(16vw,84px)}
+ .ipSpec{grid-template-rows:auto 106px 104px}
+ .ipSamples span{grid-template-rows:47px 25px}
+ .ipSamples span svg{width:47px}
+ .ipNight svg{max-width:254px}
+ .ipSpread :is(.ipPlayer,.ipSamples,.ipSignature,.ipNight){border-radius:18px}
+}
+@media(max-width:355px){[data-ed=C] button.brand{font-size:31px}}
+@media(prefers-reduced-motion:no-preference){.ipStage[data-ready=true]{animation:inkArrival .21s ease-out both}@keyframes inkArrival{from{opacity:0}to{opacity:1}}}
+
+.ipInApp .coHead .txtLink{color:var(--ink)}
+.ipStage .ink-toy canvas{max-width:none}
+.ipInApp .ipPlayer .ipCaption strong{line-height:1.24}
+@media(min-width:721px) and (max-height:845px){
+ .ipInApp .ipPlayer .ipStage{width:min(86%,43vw,max(305px,calc(83svh - 230px)))}
+}

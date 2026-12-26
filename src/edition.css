@@ -1,0 +1,26 @@
+/* Receipt and live evidence */
+.copyDesk h1{font-size:clamp(49px,5.08vw,76px);letter-spacing:-.048em;line-height:1.13}
+.copyDesk h1 span{color:var(--v)}
+.copyDesk p{font-size:clamp(16px,1.2vw,18px);margin-top:24px}
+.copyDesk .kicker{letter-spacing:.09em}
+.copyDesk .kicker svg{display:none}
+.copyDesk .kicker:before{content:'';width:28px;height:2px;background:currentColor}
+.copyDesk .cta{border-radius:100px;gap:26px;padding-inline:27px}
+.coverCard strong{text-wrap:balance}
+.orderEvidence{min-width:0;width:100%}.lessonSplit{padding-block:28px}
+.watchLine,.retry{display:flex;align-items:center;justify-content:space-between;font-size:14px;min-height:52px;gap:12px;margin-top:10px}
+.watchLine b{font-weight:550}
+.watchLine i{background:repeating-linear-gradient(to right,var(--line) 0 5px,transparent 5px 8px);height:2px;flex:1}
+.watchLine b:first-child,.retry b{color:var(--v)}.watchLine b:last-child{color:var(--warn)}
+.retryButton{color:var(--v);font-weight:610;padding:0 14px;min-height:44px;border-radius:8px;background:var(--tint)}
+.retryButton:hover{box-shadow:0 0 0 1px var(--v)}
+.retry{justify-content:flex-start;min-height:48px;gap:18px}
+.stacks{margin-left:auto;display:flex;padding-right:2px}
+.stacks i{display:block;border:1.5px solid var(--v);width:22px;height:27px;transform:rotate(9deg);margin-left:-12px;background:var(--bg);border-radius:3px;box-shadow:-2px 2px 0 var(--tint)}
+.stacks i:before{content:'';display:block;margin:6px 4px;border-block:1.5px solid var(--v);height:3px}
+@media(prefers-reduced-motion:no-preference){.stacks i+i{animation:stamped .42s var(--ease) both}}
+@keyframes stamped{from{opacity:0;translate:-34px -12px;rotate:-20deg}}
+@media(min-width:851px){.photoLab{aspect-ratio:1.39}.machineStage img{width:87%;right:1%;top:2%}}
+@media(max-width:850px){.orderEvidence{margin:auto;max-width:440px}.copyDesk h1{font-size:5.55vw}.watchLine,.retry{min-height:33px;font-size:13px;gap:9px}.lessonSplit{padding-block:14px;gap:15px}.copyDesk p{font-size:15px}.labPrompt p{margin:12px 0 17px}}
+@media(max-width:680px){.splash .copyDesk h1{font-size:min(10.5vw,54px)}.splash .copyDesk p{margin-top:14px;font-size:clamp(13px,3.7vw,16px)}.copyDesk p br{display:none}.retryButton{padding:0 11px}.compactLab.check .photoLab,.compactLab.twice .photoLab{aspect-ratio:1.78}.check .machineStage img,.twice .machineStage img{width:67%;top:3%}.decisions{flex-wrap:wrap}.labPrompt .rule{margin-bottom:12px}.labPrompt h1 br{display:none}.labPrompt h1{font-size:clamp(22px,6.5vw,31px);text-wrap:balance;line-height:1.32}.check .labPrompt h1,.twice .labPrompt h1{letter-spacing:-.048em}.slipFlag{display:none}}
+@media(max-width:440px){.stacks{display:none}.retry{justify-content:space-between;gap:5px}.retryButton{padding-inline:9px}.watchLine{font-size:12px}.decisions .cta{padding:0 12px;gap:6px}}

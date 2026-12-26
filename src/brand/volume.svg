@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 624 730" class="ipVolume" aria-hidden="true">
+<defs>
+  <linearGradient id="plumFold"><stop stop-color="#261723"/><stop offset=".04" stop-color="#473142"/><stop offset=".25" stop-color="#412d40"/><stop offset=".42" stop-color="#392738"/><stop offset=".49" stop-color="#241522"/><stop offset=".505" stop-color="#1b0f1c"/><stop offset=".58" stop-color="#3c293b"/><stop offset=".85" stop-color="#463142"/><stop offset=".98" stop-color="#523c4b"/><stop offset="1" stop-color="#332331"/></linearGradient>
+  <linearGradient id="pageTurn"><stop stop-color="#cbbfb0"/><stop offset=".035" stop-color="#fff5e4"/><stop offset=".36" stop-color="#fffaf0"/><stop offset=".48" stop-color="#e2d1be"/><stop offset=".50" stop-color="#c6ad9b"/><stop offset=".55" stop-color="#fbecd6"/><stop offset=".84" stop-color="#fffaf2"/><stop offset="1" stop-color="#ede2d2"/></linearGradient>
+  <linearGradient id="coat" x1=".45" x2=".54" y1="0" y2="1"><stop stop-color="#ab7f71" stop-opacity=".48"/><stop offset=".4" stop-color="#754356" stop-opacity="0"/><stop offset="1" stop-color="#150d18" stop-opacity=".35"/></linearGradient>
+  <linearGradient id="tabInk"><stop stop-color="#e98b2c"/><stop offset=".46" stop-color="#ffce62"/><stop offset="1" stop-color="#f4aa3e"/></linearGradient>
+  <radialGradient id="baseDrop" cx=".5" cy=".5" r=".5"><stop stop-color="#291123" stop-opacity=".34"/><stop offset="1" stop-color="#503344" stop-opacity="0"/></radialGradient>
+  <path id="jacket" d="M42 522Q42 512 54 511C127 499 228 523 298 558Q312 565 326 558C408 517 487 502 570 511Q582 512 582 525L563 625Q561 636 547 636C458 636 402 647 337 680Q312 695 286 680C215 646 161 636 77 636Q63 636 61 624Z"/>
+  <filter id="inkStock" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB">
+    <feTurbulence type="fractalNoise" baseFrequency=".65" numOctaves="3" stitchTiles="stitch" result="paper"/>
+    <feColorMatrix in="paper" type="saturate" values="0"/>
+    <feComposite in2="SourceGraphic" operator="in"/>
+  </filter>
+</defs>
+<ellipse fill="url(#baseDrop)" cx="312" cy="679" rx="298" ry="34"/>
+<ellipse fill="url(#baseDrop)" cx="312" cy="684" rx="116" ry="11"/>
+<path fill="#b9a8a5" d="M59 524L70 492C162 472 242 510 312 545C382 510 461 472 554 492L565 524L312 592Z"/>
+<path fill="url(#pageTurn)" d="M62 522L66 493C171 494 237 502 312 550C397 495 472 492 558 493L562 522L312 604Z"/>
+<path fill="url(#pageTurn)" stroke="#ebdfca" stroke-width="1.8" d="M74 507L83 481C152 470 260 497 312 550C364 497 472 470 541 481L550 507L312 581Z"/>
+<path fill="none" stroke="#bba386" stroke-opacity=".66" stroke-width="2.5" d="M65 506Q162 491 269 537M559 506Q461 491 355 537"/>
+<use href="#jacket" fill="#21121e" y="7"/>
+<use href="#jacket" fill="url(#plumFold)"/>
+<use href="#jacket" fill="url(#coat)"/>
+<use href="#jacket" fill="white" opacity=".1" filter="url(#inkStock)"/>
+<path d="M48 518C130 503 219 523 296 562Q312 571 328 562C394 528 476 501 575 516" fill="none" stroke="#d3ad86" stroke-opacity=".6" stroke-width="3.4" stroke-linecap="round"/>
+<path fill="#1e0e17" opacity=".35" d="M434 525L471 517L460 595L445 580L422 602Z"/>
+<path fill="url(#tabInk)" d="M430 518Q448 510 467 510L454 590L439 575L418 595Z"/>
+<path fill="none" stroke="#ffdf87" stroke-width="3" d="M430 522L466 514"/>
+</svg>
