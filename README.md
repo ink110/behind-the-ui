@@ -1,29 +1,16 @@
-<a href="https://ink110.github.io/behind-the-ui/"><img src="docs/cover.png" width="100%" alt="界面背后 · AI 说做好了，你怎么验收？从一杯扣了两次钱的咖啡开始。"></a>
-
-<h3 align="center">
-  <a href="https://ink110.github.io/behind-the-ui/#demo/start">先试一单咖啡 ↗</a>　·　
-  <a href="https://ink110.github.io/behind-the-ui/">逛 20 个案例</a>　·　
-  <a href="https://ink110.github.io/behind-the-ui/#projects">验收清单</a>　·　
-  <a href="https://github.com/ink110/behind-the-ui/releases/latest">下载离线版</a>
-</h3>
+<a href="https://ink110.github.io/behind-the-ui/#demo/start"><img src="docs/cover.png" width="100%" alt="界面背后 · AI 说做好了，你怎么验收？从一杯扣了两次钱的咖啡开始。"></a>
 
 # 界面背后 · Behind the UI
 
-**AI 说功能做好了，你怎么判断它会不会扣两次钱、丢数据或漏状态？**
+**手机已扣 24 元，咖啡店却没收到单。你会让顾客再付一次吗？**
 
-面向设计师、产品经理与 AI 产品创作者的交互式技术判断课：**20 个可操作模拟案例 + 120 个高频术语 + 6 类项目验收清单**。帮你看懂界面背后的系统状态，把直觉变成能直接交给 AI 或研发的验收问题。
+如果你正在和 AI 或开发者做产品，可以在模拟订单里选一次，再换个做法，看扣款和小票发生了什么变化。最后带走一份可以修改、复制和导出的 **3 项验收清单**。
 
-`免登录` · `无需写代码 / API Key` · `支持离线 HTML / EPUB`
+**[试一单咖啡 →](https://ink110.github.io/behind-the-ui/#demo/start)**　[直接看咖啡验收清单](https://ink110.github.io/behind-the-ui/#project/5/result)
 
-### 三步上手
+浏览器内模拟，免登录，不会真实扣款。项目是否通过验收，需要在自己的产品里实测。
 
-1. **亲手试错**：打开[咖啡扣款案例](https://ink110.github.io/behind-the-ui/#demo/start)，对比「重新付款」与「先查原订单」，直观看懂幂等性。
-2. **快速查词**：翻开[记忆卡](https://ink110.github.io/behind-the-ui/#cards/L2-02)掌握术语用途与误判点，或检索 [120 个术语](https://ink110.github.io/behind-the-ui/#terms)。
-3. **导出验收单**：进[项目验收](https://ink110.github.io/behind-the-ui/#projects)选择业务规则，一键导出 Markdown 清单发给 AI 或开发核验。
-
-## 01　手机扣了 24 元，店里却没出单。再付一次吗？
-
-试着点「重新付款」，再试「先查原订单」。盯住猫店员手里的杯子、小票上的单号和左上角的金额。
+## 01　同一杯咖啡，为什么一次扣 48 元，一次扣 24 元？
 
 <a href="https://ink110.github.io/behind-the-ui/#demo/start">
   <picture>
@@ -32,11 +19,16 @@
   </picture>
 </a>
 
-新付一次钱，产生了 **A318**。同一张 **A317** 的通知到了三次，门店仍然只做一杯。这就是这个场景里的**幂等性**。下次验收，你可以直接这样问。
+- **重新付款 → 48 元、两杯。** 新订单 A318 先到了，网络恢复后原单 A317 也到了。两张小票，店员各做一杯。
+- **先查原订单 → 24 元、一杯。** 确认 A317 已付款，沿用原单号通知门店。再点两次「再发一次通知」，同一张单的通知到了三次，门店仍只出一张小票。
 
-> 让门店断网后再恢复。原单和补发通知同时到达时，能给我看一下 A317 最终打印了几张小票吗？
+同一张订单的通知重复送达，结果依然和只处理一次相同。这个场景里的「幂等性」，就体现在这张小票上。
 
-[亲手试两种结果 →](https://ink110.github.io/behind-the-ui/#demo/start)　[看实际导出的清单 →](showcase/checklist.md)
+> 让门店断网后再恢复。请给我看 A317 的付款记录和门店小票。原单和补发通知同时到达时，有几笔扣款、几张小票？
+
+[按我的项目调整验收清单](https://ink110.github.io/behind-the-ui/#project/5/1)　[看导出的 Markdown 样例](showcase/checklist.md)
+
+[浏览全部 20 个案例](https://ink110.github.io/behind-the-ui/)　[选择 6 类验收清单](https://ink110.github.io/behind-the-ui/#projects)　[下载离线版](https://github.com/ink110/behind-the-ui/releases/latest)
 
 ## 02　自己能回放语音，朋友就能听到吗？
 

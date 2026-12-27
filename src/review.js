@@ -64,9 +64,9 @@ function projectMenu(){
  const items=[5,6,2,3,4,1];
  return `<section class="folio projectMenu"><div class="projectIntro">
  ${productMark('做一份验收清单')}<h1>交付前，<br>到底要测什么？</h1>
- <p>回答 3 个问题，生成能交给 AI 的验收清单。逐项试一遍，留下实测记录。</p>
+ <p>选一个功能，回答 3 个问题。把验收清单交给 AI 或开发者，要求对方逐项提供实测证据。</p>
  <div class="clipArt">${mascot('folder')}</div>
- </div><div class="projectPick"><div class="edges"><h2>选一个要验收的功能</h2>${B('看成品示例'+icon('diagonal',14),'project:5:result','txtLink')}</div>
+ </div><div class="projectPick"><div class="edges"><h2>选一个要验收的功能</h2>${B('看咖啡验收清单'+icon('diagonal',14),'project:5:result','txtLink')}</div>
  ${items.map(n=>{const [fig,desc]=products[n-1];return B(`<span class="projectArt">${projectArt(n)}</span><span><b>${names[n-1]}</b><small>${desc}</small></span>${icon('arrow',20)}`,'project:'+n,'projectItem')}).join('')}
  </div></section>`
 }
@@ -96,9 +96,9 @@ function setCondition(i,j,item){
 function projectOutput(){
  const [,name,,id,list]=getPlan(),isExample=list.some((_,i)=>S.work[projectId+'-'+i]===undefined);
  const first=list.findIndex((_,i)=>S.work[projectId+'-'+i]===undefined);
- return `<section class="folio outputPage"><div class="labhead">${B(icon('back',16)+'全部项目','nav:projects','txtLink')}<span>${isExample?'含示例条件，可修改':'按你的选择生成'} · 自动保存</span></div>
+ return `<section class="folio outputPage"><div class="labhead">${B(icon('back',16)+'全部清单','nav:projects','txtLink')}<span>${isExample?'含示例条件，可修改':'按你的选择生成'} · 自动保存</span></div>
  <div class="deliver"><div class="deliverIntro"><div class="proofSeal">${illustration("seal")}</div>${productMark('把要求交给 AI')}<h1>${name}<br>验收清单</h1>
- <p>${isExample?'未选择的条件用了示例值。点「修改」，就能换成自己的项目条件。':'按清单试一次，在每项下面记录实测结果。导出的文档会保留你的记录和依据。'}</p>
+ <p>${isExample?'未选择的条件用了示例值。点「修改」换成你的条件。模拟结果不能证明项目通过，请在实际项目中逐项核验。':'按清单试一次，在每项下面记录实测结果。导出的文档会保留你的记录和依据。'}</p>
  <div class="sendPlan">${B(icon('copy',18)+'复制给 AI','copyPlan','cta')}${B(icon('down',17)+'导出文档','plan','softAction')}</div>
  ${B((isExample?'按我的项目调整':'重新选择条件')+icon('arrow',16),'project:'+projectId+':'+(first<0?1:first+1),'txtLink')}
  </div>

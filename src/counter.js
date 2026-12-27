@@ -12,20 +12,20 @@ function home(){
   <div class="bottomShelf">${B(illustration('folder')+'<span><b>手上已经有项目了？</b><small>选一个功能，生成验收清单</small></span>'+icon('arrow',20),'nav:projects')}${B(illustration('fiches')+'<span><b>想巩固刚学的术语？</b><small>从具体场景猜术语，翻面看答案</small></span>'+icon('arrow',20),'nav:cards')}</div></div>`
 }
 const trialStates={
- start:['门店没收到单，<br>还要再付一次吗？','你买了一杯 24 元的冰拿铁。手机显示扣款成功，店里却查不到 A317。你想先怎么处理？','¥24.00','订单 A317','等待门店确认','未出单'],
- twice:['两笔扣款，<br>两张制作单。','第二笔付款创建了新订单。网络恢复后，第一笔也到了。店员会按两张小票做两杯咖啡。','¥48.00','A317 ＋ A318','两笔扣款','制作 2 杯'],
- check:['只扣一次钱，<br>门店只做一杯。','商家查到 A317 已到账，用原单号补发制作通知。门店收到后，先查这张单有没有做过。','¥24.00','订单 A317','付款已核实','制作 1 杯']
+ start:['门店没收到单，<br>还要再付一次吗？','手机已扣 24 元，店里却查不到 A317。试两种处理办法，看扣款和小票怎么变，再带走 3 项验收要求。','¥24.00','订单 A317','等待门店确认','未出单'],
+ twice:['两笔扣款，<br>两张制作单。','重新付款生成了 A318。网络恢复后，原单 A317 也到了。两次各扣 24 元，合计 48 元，门店要做两杯。','¥48.00','A317 ＋ A318','两笔扣款','制作 2 杯'],
+ check:['只扣一次钱，<br>门店只做一杯。','商家核实 A317 已到账，沿用原单号通知门店。点「再发一次通知」，看看小票会不会变多。','¥24.00','订单 A317','付款已核实','制作 1 杯']
 };
 function demo(){
  const state=location.hash.split('/')[1],m=['twice','check'].includes(state)?state:'start',first=m==='start',bad=m==='twice';
  const [heading,body,total,numLabel,phrase,bar]=trialStates[m];
  return `<section class="folio compactLab ${m}">
- <div class="labhead">${B(icon('back',16)+'返回案例课','nav:home','txtLink')}<span>咖啡自提　/　模拟下单</span></div>
+ <div class="labhead">${B(icon('back',16)+'返回案例课','nav:home','txtLink')}<span>咖啡自提　/　模拟体验，不会扣款</span></div>
  <div class="lessonSplit">
  <div class="labPrompt">${productMark(first?'你来决定':bad?'重新付款　/　新订单':'查原订单　/　原单补发')}<h1>${heading}</h1>
  <p>${body}</p>
- ${first?`<div class="decisions">${B('重新付款','desk:twice','softAction')+act('先查原订单','desk:check')}</div>`:`<div class="rule"><b>${bad?'新订单号会触发新的制作单':'为什么只做一杯？'}</b>${bad?'门店没有小票，只能说明接单还没确认。付款到没到账，要查这笔交易。':'门店用订单号去重。同一张单再来几次，也只做一杯。'}${B((bad?'支付回调':'幂等性')+icon('diagonal',14),'term:'+(bad?'支付回调':'幂等性'),'termInline')}</div>
- <div class="decisions">${act(bad?'试试查原订单':'拿走验收清单',bad?'desk:check':'project:5:result')}${B(bad?'重来一次':'对比重新付款',bad?'desk:start':'desk:twice','txtLink')}</div>`}
+ ${first?`<div class="decisions">${B('重新付款','desk:twice','softAction')+act('先查原订单','desk:check')}</div>`:`<div class="rule"><b>${bad?'新订单号会触发新的制作单':'为什么只做一杯？'}</b>${bad?'门店没出票时，先核实原订单有没有到账。再付一次钱，就会产生另一笔交易。':'门店按订单号认单。A317 的通知来几次都只打印一张小票。验收时就查这一点。'}${B((bad?'支付回调':'幂等性')+icon('diagonal',14),'term:'+(bad?'支付回调':'幂等性'),'termInline')}</div>
+ <div class="decisions">${act(bad?'试试查原订单':'查看验收清单',bad?'desk:check':'project:5:result')}${B(bad?'重来一次':'对比重新付款',bad?'desk:start':'desk:twice','txtLink')}</div>`}
  </div>
  <div class="orderEvidence"><div class="photoLab">
  <div class="register">
@@ -49,7 +49,7 @@ function deskAction(which){
  else if(which==='practice'){openList('catalog')}
 }
 function studioNav(){
- const visible=[['home','案例课','book'],['collab','AI 协作','teamwork'],['terms','术语库','library'],['cards','记忆卡','cards'],['projects','项目实战','savebox'],['mine','我的','star']];
+ const visible=[['home','案例课','book'],['collab','AI 协作','teamwork'],['terms','术语库','library'],['cards','记忆卡','cards'],['projects','验收清单','savebox'],['mine','我的','star']];
  const buttons=visible.map(([k,t,i])=>B(icon(i,20)+'<span>'+t+'</span>','nav:'+k)).join('');
  document.querySelector('button.brand')?._ip?.();
  $('mast').innerHTML=`<div class="globalBar">${B(brandHeader(),'nav:home','brand','aria-label="界面背后 · 返回案例课"')}<nav id="nav" aria-label="主导航">${buttons}<i></i></nav><div class="actions">${B(icon('search',18)+'<span>搜索</span><kbd>⌘ K</kbd>','search','find','aria-label="全馆搜索"')}${tool(dimmed()?'sun':'moon','theme','切换明暗')}</div></div>`;

@@ -25,7 +25,7 @@ let S={...base(),...safeRead(key)},l=lesson(S.last)||lesson('L2-02'),at=0,tab=''
 const reduced=matchMedia('(prefers-reduced-motion: reduce)'),phone=matchMedia('(max-width:850px)');
 function toast(s){const node=$('toast');(sheet.open?sheet:document.body).append(node);node.textContent=s;$('toast').className='show';clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').className='',2100)}
 function save(){try{localStorage.setItem(key,JSON.stringify(S))}catch{toast('本地存储不可用，请在「我的」里备份。')}}
-const navs=[['brand','墨滴读书','book'],['collab','AI 协作','teamwork'],['home','案例课','book'],['demo','模拟点单','book'],['journey','流程地图','map'],['scene','情境库','stack'],['terms','术语库','book'],['cards','记忆卡','cards'],['projects','项目实战','savebox'],['mine','我的','star']];
+const navs=[['brand','墨滴读书','book'],['collab','AI 协作','teamwork'],['home','案例课','book'],['demo','模拟点单','book'],['journey','流程地图','map'],['scene','情境库','stack'],['terms','术语库','book'],['cards','记忆卡','cards'],['projects','验收清单','savebox'],['mine','我的','star']];
 function mast(){
  document.documentElement.dataset.ed=variant;
  document.documentElement.dataset.theme=dimmed()?'dark':'light';

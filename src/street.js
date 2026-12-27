@@ -42,7 +42,7 @@ function enterOrder(){
 const cardInks=['#99c9ef','#fb9f8a','#9bd3b2','#c5b0ee','#ffc956'];
 const cardDeep=['#264875','#bc4233','#125f50','#5e3c91','#993f24'];
 const cardData=[
- ['00','咖啡自提','点了一杯，<br>扣了两次钱？','对比两种付款选择，弄懂什么是幂等性。带走一份能交给 AI 的验收清单。','模拟下单','desk:start','COFFEE'],
+ ['00','咖啡自提','点了一杯，<br>扣了两次钱？','手机已扣 24 元，门店却没出单。试两种处理办法，带走 3 项能交给 AI 的验收要求。','模拟下单','desk:start','COFFEE'],
  ['L2-02','语音消息','已发送，<br>就能听到吗？','追踪一条 12 秒的语音，分清发送、送达和播放，学会验收前后端联调。','追踪语音','atlas:goto:L2-02','VOICE'],
  ['L3-03','AI 检索','AI 的回答，<br>能直接发吗？','跟着一条客户提问去找证据，判断引用的资料能不能支持回答。','核对出处','atlas:goto:L3-03','SEARCH'],
  ['L4-05','音乐会员','两次通知，<br>多送一个月？','看一笔会员续费如何到账，找出重复开通和漏发权益的风险。','检查续费','atlas:goto:L4-05','MUSIC'],
@@ -161,12 +161,12 @@ function printCard(n){
  <div class="copyDesk ticketText">
  <div class="postMark"><span>${num(n+1)}　/　${name}</span><i aria-hidden="true"></i></div>
  <h1>${question}</h1><p>${text}</p>
- <div class="splashAction">${act(cta,action)}<span>${n?'6 步拆解':'2 分钟体验'}</span></div>
+ <div class="splashAction">${act(cta,action)}<span>${n?'6 步拆解':'模拟体验，不会扣款'}</span></div>
  </div></article>`
 }
 function postcardCover(){
  return `<section class="splash postcardCover" role="region" aria-label="可左右滑动的案例卡片">
- <div class="rackHead"><span>${flare(18)} 设计师的技术判断课</span>${compactLink('全部 '+L.length+' 个案例','atlas:catalog')}</div>
+ <div class="rackHead"><span>${flare(18)} AI 做完了，怎么验收？</span>${compactLink('全部 '+L.length+' 个案例','atlas:catalog')}</div>
  <div class="rack"><i class="backCard prevBack"></i><i class="backCard nextBack"></i><div class="rackFront" aria-live="polite">${printCard(onCard)}</div></div>
  </section>`
 }

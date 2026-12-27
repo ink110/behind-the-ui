@@ -121,7 +121,7 @@ function myLibrary(){
  });
  return `${readingBanner('spiral','我的学习记录',cur?'接着看「'+J[l.id].name+'」':'从一个案例开始',cur?'第 '+(last+1)+' 步 / 6　'+J[l.id].steps[last][1]:'先试一笔咖啡订单，看看钱怎么扣、门店怎么接单。',act(cur?'继续学习':'模拟点单',cur?'atlas:goto:'+l.id:'desk:start'))}
  <div class="mineTiles">${[[Object.keys(S.map||{}).length,'看过的案例','atlas:catalog','atlasbook'],[Object.keys(S.reviews).length,'复习过的术语','nav:cards/all','fiches'],[terms.filter(due).length,'到期复习','nav:cards/due','filebox']].map(([n,t,a,img])=>B(illustration(img)+'<span><b>'+n+'</b>'+t+'</span>'+icon('diagonal',18),a)).join('')}</div>
- <div class="myWork"><div class="edges"><h3>项目实战</h3>${compactLink('全部项目','nav:projects')}</div>${saved.join('')||'<p>选择项目条件后，草稿和验收记录会自动收在这里。</p>'}</div>`
+ <div class="myWork"><div class="edges"><h3>验收清单</h3>${compactLink('全部清单','nav:projects')}</div>${saved.join('')||'<p>选择项目条件后，草稿和验收记录会自动收在这里。</p>'}</div>`
 }
 
 function mine(){
